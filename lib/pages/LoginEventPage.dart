@@ -1,4 +1,4 @@
-import 'package:cptclient/api/login.dart' as server;
+import 'package:cptclient/api/login.dart' as api;
 import 'package:cptclient/core/navigation.dart' as navi;
 import 'package:cptclient/json/credential.dart';
 import 'package:cptclient/json/session.dart';
@@ -36,7 +36,7 @@ class LoginEventPageState extends State<LoginEventPage> {
   }
 
   void _loginEvent(String login, String passwd, bool remember) async {
-    Result<EventSession> result_session = await server.loginEvent(login, passwd);
+    Result<EventSession> result_session = await api.loginEvent(login, passwd);
     if (result_session is! Success) return;
     var session = result_session.unwrap();
 

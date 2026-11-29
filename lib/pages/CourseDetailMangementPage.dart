@@ -95,7 +95,7 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
         builder: (context) => CourseClubEditPage(
           session: widget.session,
           course: widget.course,
-          callList: () => api.club_list(),
+          callList: () => api.club_list(widget.session),
           callInfo: () => api.course_club_info(widget.session, widget.course),
           callEdit: (club) => api.course_club_edit(widget.session, widget.course, club),
         ),

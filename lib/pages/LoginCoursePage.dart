@@ -1,5 +1,5 @@
-import 'package:cptclient/api/course.dart' as api;
-import 'package:cptclient/api/login.dart' as server;
+import 'package:cptclient/api/course/course.dart' as api;
+import 'package:cptclient/api/login.dart' as api;
 import 'package:cptclient/core/navigation.dart' as navi;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
@@ -28,13 +28,13 @@ class LoginCoursePageState extends State<LoginCoursePage> {
   }
 
   void _load() async {
-    var result = await api.course_list();
+    var result = await api.course_open();
     if (result is! Success) return;
     setState(() => _cache = result.unwrap());
   }
 
   void _loginCourse() async {
-    Result<EventSession> result_session = await server.loginCourse(_ctrlLogin.text);
+    Result<EventSession> result_session = await api.loginCourse(_ctrlLogin.text);
     if (result_session is! Success) return;
     var session = result_session.unwrap();
     navi.addEventSession(session);

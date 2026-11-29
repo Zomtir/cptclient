@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:cptclient/api/club.dart' as api;
+import 'package:cptclient/api/club/club.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/user.dart';

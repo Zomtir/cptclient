@@ -31,7 +31,7 @@ class CompetenceSummaryPageState extends State<CompetenceSummaryPage> {
   }
 
   Future<void> _requestList() async {
-    Result<List<Competence>> result_competences = await api.competence_list(widget.session);
+    Result<List<Competence>> result_competences = await api.competence_list(widget.session, null, null);
     if (result_competences is! Success) return;
     setState(() => _competences = result_competences.unwrap());
   }

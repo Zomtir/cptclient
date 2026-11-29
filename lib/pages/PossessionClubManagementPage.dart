@@ -36,7 +36,7 @@ class PossessionClubManagementPageState extends State<PossessionClubManagementPa
 
   Future<void> _prepare() async {
     if (widget.club == null) {
-      Result<List<Club>> result_clubs = await api.club_list();
+      Result<List<Club>> result_clubs = await api.club_list(widget.session);
       if (result_clubs is! Success) return;
       Club? club;
       await showDialog(

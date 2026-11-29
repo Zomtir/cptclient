@@ -14,9 +14,39 @@ import 'package:cptclient/utils/format.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
+Future<Result<List<Club>>> club_all(UserSession session) async {
+  final response = await client.get(
+    uri('/club/all'),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Club>.from(it.map((model) => Club.fromJson(model)));
+  return Success(list);
+}
+
 Future<Result<List<Club>>> club_list(UserSession session) async {
   final response = await client.get(
     uri('/admin/club_list'),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Club>.from(it.map((model) => Club.fromJson(model)));
+  return Success(list);
+}
+
+Future<Result<List<Club>>> club_public(UserSession session) async {
+  final response = await client.get(
+    uri('/club/public'),
     headers: {
       'Token': session.token,
     },

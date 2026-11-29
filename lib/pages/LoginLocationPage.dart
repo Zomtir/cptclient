@@ -1,5 +1,5 @@
 import 'package:cptclient/api/location/location.dart' as api;
-import 'package:cptclient/api/login.dart' as server;
+import 'package:cptclient/api/login.dart' as api;
 import 'package:cptclient/core/navigation.dart' as navi;
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/session.dart';
@@ -37,7 +37,7 @@ class LoginLocationPageState extends State<LoginLocationPage> {
   }
 
   void _loginLocation() async {
-    Result<EventSession> result_session = await server.loginLocation(_ctrlLogin.text);
+    Result<EventSession> result_session = await api.loginLocation(_ctrlLogin.text);
     if (result_session is! Success) return;
     var session = result_session.unwrap();
     navi.addEventSession(session);

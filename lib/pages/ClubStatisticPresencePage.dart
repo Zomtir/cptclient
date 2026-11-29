@@ -1,5 +1,5 @@
 import 'package:cptclient/api/club/club.dart' as api;
-import 'package:cptclient/api/user/user_admin.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/role.dart';
