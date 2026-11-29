@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/itemcat.dart' as api_admin;
+import 'package:cptclient/api/inventory/item.dart' as api;
+import 'package:cptclient/api/inventory/itemcat.dart' as api;
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/itemcat.dart';
 import 'package:cptclient/json/session.dart';
@@ -39,7 +39,7 @@ class ItemDetailPageState extends State<ItemDetailPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<Item> result_item = await api_admin.item_info(widget.session, widget.itemID);
+    Result<Item> result_item = await api.item_info(widget.session, widget.itemID);
     if (result_item is! Success)  return;
     setState(() => item = result_item.unwrap());
     setState(() => _locked = false);
@@ -51,14 +51,14 @@ class ItemDetailPageState extends State<ItemDetailPage> {
       return;
     }
 
-    var result = await api_admin.item_edit(widget.session, widget.itemID, item!);
+    var result = await api.item_edit(widget.session, widget.itemID, item!);
     if (result is! Success) return;
 
     Navigator.pop(context);
   }
 
   void delete() async {
-    var result = await api_admin.item_delete(widget.session, widget.itemID);
+    var result = await api.item_delete(widget.session, widget.itemID);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -119,7 +119,7 @@ class ItemDetailPageState extends State<ItemDetailPage> {
                   IconButton(
                     icon: Icon(Icons.edit),
                     onPressed: () async {
-                      var result = await api_admin.itemcat_list(widget.session);
+                      var result = await api.itemcat_list(widget.session);
                       if (result is! Success) return;
                       showDialog(
                         context: context,

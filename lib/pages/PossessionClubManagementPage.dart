@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/inventory/inventory.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/anon/club.dart' as api_anon;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/inventory/inventory.dart' as api;
+import 'package:cptclient/api/inventory/item.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/possession.dart';
@@ -36,7 +36,7 @@ class PossessionClubManagementPageState extends State<PossessionClubManagementPa
 
   Future<void> _prepare() async {
     if (widget.club == null) {
-      Result<List<Club>> result_clubs = await api_anon.club_list();
+      Result<List<Club>> result_clubs = await api.club_list();
       if (result_clubs is! Success) return;
       Club? club;
       await showDialog(
@@ -57,7 +57,7 @@ class PossessionClubManagementPageState extends State<PossessionClubManagementPa
   }
 
   Future<void> _update() async {
-    Result<List<Possession>> result_possessions = await api_admin.possession_list(
+    Result<List<Possession>> result_possessions = await api.possession_list(
       widget.session,
       null,
       widget.item,
@@ -73,12 +73,12 @@ class PossessionClubManagementPageState extends State<PossessionClubManagementPa
   }
 
   void _handleReturn(Possession possession) async {
-    await api_admin.item_return(widget.session, possession);
+    await api.item_return(widget.session, possession);
     _update();
   }
 
   void _handleHandout(Possession possession) async {
-    await api_admin.item_handout(widget.session, possession);
+    await api.item_handout(widget.session, possession);
     _update();
   }
 

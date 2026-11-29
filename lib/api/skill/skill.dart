@@ -8,12 +8,21 @@ import 'package:cptclient/json/skill.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
-Future<Result<List<Skill>>> skill_list(UserSession session) async {
+Future<Result<List<Skill>>> skill_all(UserSession session) async {
   final response = await client.get(
-    uri('/admin/skill_list'),
-    headers: {
-      'Token': session.token,
-    },
+    uri('/skill/all'),
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Skill>.from(it.map((model) => Skill.fromJson(model)));
+  return Success(list);
+}
+
+Future<Result<List<Skill>>> skill_list() async {
+  final response = await client.get(
+    uri('/skill/list'),
   );
 
   if (handleFailedResponse(response)) return Failure();

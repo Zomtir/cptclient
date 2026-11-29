@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
+import 'package:cptclient/api/inventory/item.dart' as api;
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class ItemOverviewPageState extends State<ItemOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Item>> result = await api_admin.item_list(widget.session);
+    Result<List<Item>> result = await api.item_list(widget.session);
     if (result is! Success) return;
     setState(() {
       _items = result.unwrap();

@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/location/location.dart' as api_admin;
+import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -38,14 +38,14 @@ class LocationDetailPageState extends State<LocationDetailPage> {
       return;
     }
 
-    var result = await api_admin.location_edit(widget.session, widget.location);
+    var result = await api.location_edit(widget.session, widget.location);
     if (result is! Success) return;
 
     Navigator.pop(context);
   }
 
   void _handleDelete() async {
-    var result = await api_admin.location_delete(widget.session, widget.location);
+    var result = await api.location_delete(widget.session, widget.location);
     if (result is! Success) return;
     Navigator.pop(context);
   }

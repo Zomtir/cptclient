@@ -1,7 +1,7 @@
-import 'package:cptclient/api/admin/inventory/inventory.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/inventory/inventory.dart' as api;
+import 'package:cptclient/api/inventory/item.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/equipment.dart';
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/session.dart';
@@ -36,7 +36,7 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
   }
 
   Future<void> _prepare() async {
-    Result<List<User>> result_users = await api_regular.user_list(
+    Result<List<User>> result_users = await api.user_list(
       widget.session,
     );
     if (result_users is! Success) return;
@@ -60,7 +60,7 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Equipment>> result = await api_admin.equipment_list(
+    Result<List<Equipment>> result = await api.equipment_list(
       widget.session,
       _user!,
       null,
@@ -76,7 +76,7 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
   }
 
   void _handleCreate() async {
-    Result<List<Skill>> result_skills = await api_anon.skill_list();
+    Result<List<Skill>> result_skills = await api.skill_list();
     if (result_skills is! Success) return;
 
     Skill? skill;
@@ -88,7 +88,7 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
 
     if (skill == null) return;
 
-    Result<List<Item>> result_items = await api_admin.item_list(widget.session);
+    Result<List<Item>> result_items = await api.item_list(widget.session);
     if (result_items is! Success) return;
 
     Item? item;
@@ -100,12 +100,12 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
 
     if (item == null) return;
 
-    await api_admin.equipment_create(widget.session, _user!, skill!, item!, 1);
+    await api.equipment_create(widget.session, _user!, skill!, item!, 1);
     _update();
   }
 
   void _handleDelete(Equipment equipment) async {
-    await api_admin.equipment_delete(widget.session, equipment);
+    await api.equipment_delete(widget.session, equipment);
     _update();
   }
 
@@ -163,7 +163,7 @@ class EquipmentManagementPageState extends State<EquipmentManagementPage> {
                             builder: (context) => CountEditDialog(
                               initialValue: _equipments[index].count,
                               onConfirm: (int count) async {
-                                await api_admin.equipment_edit(
+                                await api.equipment_edit(
                                   widget.session,
                                   _equipments[index].id,
                                   count,

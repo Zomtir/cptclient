@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/competence/competence.dart' as api_admin;
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/competence/competence.dart' as api;
+import 'package:cptclient/api/user/user_admin.dart' as api;
 import 'package:cptclient/json/competence.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
@@ -41,20 +41,20 @@ class CompetenceDetailPageState extends State<CompetenceDetailPage> {
 
   void update() async {
     _locked = true;
-    var result = await api_admin.competence_info(widget.session, widget.competenceID);
+    var result = await api.competence_info(widget.session, widget.competenceID);
     if (result is! Success) return;
     setState(() => competence = result.unwrap());
     _locked = false;
   }
 
   void submit() async {
-    var result = await api_admin.competence_edit(widget.session, widget.competenceID, competence!);
+    var result = await api.competence_edit(widget.session, widget.competenceID, competence!);
     if (result is! Success) return;
     update();
   }
 
   void _delete() async {
-    var result = await api_admin.competence_delete(widget.session, widget.competenceID);
+    var result = await api.competence_delete(widget.session, widget.competenceID);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -175,7 +175,7 @@ class CompetenceDetailPageState extends State<CompetenceDetailPage> {
                   IconButton(
                     icon: Icon(Icons.edit),
                     onPressed: () async {
-                      var result = await api_admin.user_list(widget.session);
+                      var result = await api.user_list(widget.session);
                       if (result is! Success) return;
                       showDialog(
                         context: context,

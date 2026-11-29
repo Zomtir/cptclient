@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
+import 'package:cptclient/api/course/imports.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/requirement.dart';
 import 'package:cptclient/json/session.dart';
@@ -31,7 +31,7 @@ class RequirementOverviewPageState extends State<RequirementOverviewPage> {
   }
 
   Future<void> _update() async {
-    var result_requirements = await api_admin.course_requirement_list(widget.session, widget.course);
+    var result_requirements = await api.course_requirement_list(widget.session, widget.course);
     if (result_requirements is! Success) return;
     setState(() => _requirements = result_requirements.unwrap());
   }

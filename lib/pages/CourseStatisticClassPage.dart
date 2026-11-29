@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
+import 'package:cptclient/api/course/imports.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/session.dart';
@@ -31,7 +31,7 @@ class CourseStatisticClassPageState extends State<CourseStatisticClassPage> {
   }
 
   void _update() async {
-    Result<List<(Event, int, int, int, int)>> result_stats = await api_admin.course_statistic_class(
+    Result<List<(Event, int, int, int, int)>> result_stats = await api.course_statistic_class(
       widget.session,
       widget.course.id,
     );

@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/team/team.dart' as api_admin;
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/team/team.dart' as api;
+import 'package:cptclient/api/user/user_admin.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';
 import 'package:cptclient/json/user.dart';
@@ -31,13 +31,13 @@ class TeamDetailPageState extends State<TeamDetailPage> {
   TeamDetailPageState();
 
   Future<void> submit() async {
-    Result result = await api_admin.team_edit(widget.session, team);
+    Result result = await api.team_edit(widget.session, team);
     if (result is! Success) return;
     update();
   }
 
   Future<void> update() async {
-    Result result = await api_admin.team_info(widget.session, team.id);
+    Result result = await api.team_info(widget.session, team.id);
     if (result is! Success) return;
     setState(() => team = result.unwrap());
   }
@@ -48,10 +48,10 @@ class TeamDetailPageState extends State<TeamDetailPage> {
       MaterialPageRoute(
         builder: (context) => SelectionPage<User>(
           title: AppLocalizations.of(context)!.pageTeamMember,
-          onCallAvailable: () => api_admin.user_list(widget.session),
-          onCallSelected: () => api_admin.team_member_list(widget.session, team.id),
-          onCallAdd: (user) => api_admin.team_member_add(widget.session, team.id, user.id),
-          onCallRemove: (user) => api_admin.team_member_remove(widget.session, team.id, user.id),
+          onCallAvailable: () => api.user_list(widget.session),
+          onCallSelected: () => api.team_member_list(widget.session, team.id),
+          onCallAdd: (user) => api.team_member_add(widget.session, team.id, user.id),
+          onCallRemove: (user) => api.team_member_remove(widget.session, team.id, user.id),
         ),
       ),
     );
@@ -70,19 +70,19 @@ class TeamDetailPageState extends State<TeamDetailPage> {
   }
 
   Future<void> _handleDuplicate() async {
-    Result<int> resultId = (await api_admin.team_create(widget.session, Team.fromTeam(team)));
+    Result<int> resultId = (await api.team_create(widget.session, Team.fromTeam(team)));
 
     if (resultId is! Success) return;
 
-    Result<List<User>> result_members = await api_admin.team_member_list(widget.session, team.id);
+    Result<List<User>> result_members = await api.team_member_list(widget.session, team.id);
     if (result_members is! Success) return;
 
     for (User member in result_members.unwrap()) {
-      api_admin.team_member_add(widget.session, resultId.unwrap(), member.id);
+      api.team_member_add(widget.session, resultId.unwrap(), member.id);
     }
     Navigator.pop(context);
 
-    Result<Team> result_team = await api_admin.team_info(widget.session, resultId.unwrap());
+    Result<Team> result_team = await api.team_info(widget.session, resultId.unwrap());
     if (result_team is! Success) return;
 
     await Navigator.push(
@@ -97,7 +97,7 @@ class TeamDetailPageState extends State<TeamDetailPage> {
   }
 
   void _handleDelete() async {
-    var result = await api_admin.team_delete(widget.session, team);
+    var result = await api.team_delete(widget.session, team);
     if (result is! Success) return;
     Navigator.pop(context);
   }

@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:cptclient/api/user/bankacc.dart' as api_admin;
-import 'package:cptclient/api/user/license.dart' as api_admin;
-import 'package:cptclient/api/user/user.dart' as api_regular;
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/user/bankacc.dart' as api;
+import 'package:cptclient/api/user/license.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
+import 'package:cptclient/api/user/user_admin.dart' as api;
 import 'package:cptclient/json/bankacc.dart';
 import 'package:cptclient/json/credential.dart';
 import 'package:cptclient/json/gender.dart';
@@ -54,16 +54,16 @@ class UserDetailPageState extends State<UserDetailPage> {
   }
 
   Future<void> submit() async {
-    await api_admin.user_edit(widget.session, user_info!);
+    await api.user_edit(widget.session, user_info!);
     update();
   }
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<User> result_user = await api_admin.user_detailed(widget.session, widget.userID);
+    Result<User> result_user = await api.user_detailed(widget.session, widget.userID);
     if (result_user is! Success) return;
 
-    Result<Uint8List> result_image = await api_regular.user_image(widget.session, widget.userID);
+    Result<Uint8List> result_image = await api.user_image(widget.session, widget.userID);
     if (result_image is! Success) return;
 
     if (!mounted) return;
@@ -75,7 +75,7 @@ class UserDetailPageState extends State<UserDetailPage> {
   }
 
   void delete() async {
-    var result = await api_admin.user_delete(widget.session, user_info!);
+    var result = await api.user_delete(widget.session, user_info!);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -200,11 +200,11 @@ class UserDetailPageState extends State<UserDetailPage> {
                       if (user_info!.credential == null && cr == null) {
                         return;
                       } else if (user_info!.credential == null && cr != null) {
-                        await api_admin.user_password_create(widget.session, user_info!, cr.password!, cr.salt!);
+                        await api.user_password_create(widget.session, user_info!, cr.password!, cr.salt!);
                       } else if (user_info!.credential != null && cr == null) {
-                        await api_admin.user_password_delete(widget.session, user_info!);
+                        await api.user_password_delete(widget.session, user_info!);
                       } else if (user_info!.credential != null && cr != null) {
-                        await api_admin.user_password_edit(widget.session, user_info!, cr.password!, cr.salt!);
+                        await api.user_password_edit(widget.session, user_info!, cr.password!, cr.salt!);
                       }
                       update();
                     },
@@ -619,7 +619,7 @@ class UserDetailPageState extends State<UserDetailPage> {
                     builder: (context) => BankAccountEditDialog(
                       initialValue: BankAccount.fromVoid(),
                       onConfirm: (BankAccount ba) async {
-                        await api_admin.user_bank_account_create(widget.session, user_info!, ba);
+                        await api.user_bank_account_create(widget.session, user_info!, ba);
                         update();
                       },
                     ),
@@ -638,11 +638,11 @@ class UserDetailPageState extends State<UserDetailPage> {
                     builder: (context) => BankAccountEditDialog(
                       initialValue: user_info!.bank_account!,
                       onDelete: () async {
-                        await api_admin.user_bank_account_delete(widget.session, user_info!);
+                        await api.user_bank_account_delete(widget.session, user_info!);
                         update();
                       },
                       onConfirm: (BankAccount ba) async {
-                        await api_admin.user_bank_account_edit(widget.session, user_info!, ba);
+                        await api.user_bank_account_edit(widget.session, user_info!, ba);
                         update();
                       },
                     ),
@@ -662,7 +662,7 @@ class UserDetailPageState extends State<UserDetailPage> {
                         builder: (context) => LicenseEditDialog(
                           initialValue: License.fromVoid(),
                           onConfirm: (License lic) async {
-                            await api_admin.user_license_main_create(widget.session, user_info!, lic);
+                            await api.user_license_main_create(widget.session, user_info!, lic);
                             update();
                           },
                         ),
@@ -685,11 +685,11 @@ class UserDetailPageState extends State<UserDetailPage> {
                         builder: (context) => LicenseEditDialog(
                           initialValue: user_info!.license_main!,
                           onDelete: () async {
-                            await api_admin.user_license_main_delete(widget.session, user_info!);
+                            await api.user_license_main_delete(widget.session, user_info!);
                             update();
                           },
                           onConfirm: (License lic) async {
-                            await api_admin.user_license_main_edit(widget.session, user_info!, lic);
+                            await api.user_license_main_edit(widget.session, user_info!, lic);
                             update();
                           },
                         ),
@@ -709,7 +709,7 @@ class UserDetailPageState extends State<UserDetailPage> {
                         builder: (context) => LicenseEditDialog(
                           initialValue: License.fromVoid(),
                           onConfirm: (License lic) async {
-                            await api_admin.user_license_extra_create(widget.session, user_info!, lic);
+                            await api.user_license_extra_create(widget.session, user_info!, lic);
                             update();
                           },
                         ),
@@ -732,11 +732,11 @@ class UserDetailPageState extends State<UserDetailPage> {
                         builder: (context) => LicenseEditDialog(
                           initialValue: user_info!.license_extra!,
                           onDelete: () async {
-                            await api_admin.user_license_extra_delete(widget.session, user_info!);
+                            await api.user_license_extra_delete(widget.session, user_info!);
                             update();
                           },
                           onConfirm: (License lic) async {
-                            await api_admin.user_license_extra_edit(widget.session, user_info!, lic);
+                            await api.user_license_extra_edit(widget.session, user_info!, lic);
                             update();
                           },
                         ),

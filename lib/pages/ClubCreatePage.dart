@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
+import 'package:cptclient/api/club/club.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -48,7 +48,7 @@ class ClubCreatePageState extends State<ClubCreatePage> {
     club.image_url = _ctrlImageURL.text.isNotEmpty ? _ctrlImageURL.text : null;
     club.chairman = _ctrlChairman.text.isNotEmpty ? _ctrlChairman.text : null;
 
-    var result = await api_admin.club_create(widget.session, club);
+    var result = await api.club_create(widget.session, club);
 
     if (result is! Success) return;
 

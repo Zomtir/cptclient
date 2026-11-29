@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/course/imports.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
@@ -47,10 +47,10 @@ class CourseOverviewManagementPageState extends State<CourseOverviewManagementPa
   }
 
   Future<void> _update() async {
-    _ctrlSkill.callItems = () => api_anon.skill_list();
-    _ctrlModerator.callItems = () => api_regular.user_list(widget.session);
+    _ctrlSkill.callItems = () => api.skill_list();
+    _ctrlModerator.callItems = () => api.user_list(widget.session);
 
-    Result<List<Course>> result = await api_admin.course_list(
+    Result<List<Course>> result = await api.course_list(
       widget.session,
       user: _ctrlModerator.value,
       active: _ctrlActive?.toBool(),
@@ -82,7 +82,7 @@ class CourseOverviewManagementPageState extends State<CourseOverviewManagementPa
           session: widget.session,
           course: course,
           isDraft: true,
-          onSubmit: api_admin.course_create,
+          onSubmit: api.course_create,
         ),
       ),
     );

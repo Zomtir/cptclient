@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/discipline/discipline.dart' as api_admin;
+import 'package:cptclient/api/discipline/discipline.dart' as api;
 import 'package:cptclient/json/discipline.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -40,7 +40,7 @@ class DisciplineCreatePageState extends State<DisciplineCreatePage> {
     Discipline discipline = Discipline.fromVoid();
     discipline.name = _ctrlTitle.text;
 
-    var result = await api_admin.discipline_create(widget.session, discipline);
+    var result = await api.discipline_create(widget.session, discipline);
     if (result is! Success) return;
 
     Navigator.pop(context);

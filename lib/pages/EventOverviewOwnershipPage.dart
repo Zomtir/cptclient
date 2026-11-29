@@ -1,7 +1,7 @@
-import 'package:cptclient/api/anon/location.dart' as api_anon;
-import 'package:cptclient/api/owner/event/imports.dart' as api_owner;
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/event/event.dart' as api;
+import 'package:cptclient/api/event/imports.dart' as api;
+import 'package:cptclient/api/location/location.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/acceptance.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/location.dart';
@@ -51,7 +51,7 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
   }
 
   Future<void> _receiveLocations() async {
-    Result<List<Location>> result_locations = await api_anon.location_list();
+    Result<List<Location>> result_locations = await api.location_list();
     if (result_locations is! Success) return;
 
     setState(() {
@@ -60,7 +60,7 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
   }
 
   Future<void> _update() async {
-    var result = await api_owner.event_list(
+    var result = await api.event_list(
         widget.session,
         _ctrlDateBegin.getDate(),
         _ctrlDateEnd.getDate(),
@@ -83,7 +83,7 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: event,
-          onSubmit: api_regular.event_create,
+          onSubmit: api.event_create,
         ),
       ),
     );
@@ -100,7 +100,7 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: newEvent,
-          onSubmit: api_regular.event_create,
+          onSubmit: api.event_create,
         ),
       ),
     );
@@ -129,10 +129,10 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
       MaterialPageRoute(
         builder: (context) => SelectionPage<User>(
           title: AppLocalizations.of(context)!.pageEventOwners,
-          onCallAvailable: () => api_regular.user_list(widget.session),
-          onCallSelected: () => api_owner.event_owner_list(widget.session, event),
-          onCallAdd: (user) => api_owner.event_owner_add(widget.session, event, user),
-          onCallRemove: (user) => api_owner.event_owner_remove(widget.session, event, user),
+          onCallAvailable: () => api.user_list(widget.session),
+          onCallSelected: () => api.event_owner_list(widget.session, event),
+          onCallAdd: (user) => api.event_owner_add(widget.session, event, user),
+          onCallRemove: (user) => api.event_owner_remove(widget.session, event, user),
         ),
       ),
     );
@@ -147,10 +147,10 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
       MaterialPageRoute(
         builder: (context) => SelectionPage<User>(
           title: AppLocalizations.of(context)!.pageEventAttendancePresences,
-          onCallAvailable: () => api_regular.user_list(widget.session),
-          onCallSelected: () => api_owner.event_attendance_presence_list(widget.session, event, role),
-          onCallAdd: (user) => api_owner.event_attendance_presence_add(widget.session, event, user, role),
-          onCallRemove: (user) => api_owner.event_attendance_presence_remove(widget.session, event, user, role),
+          onCallAvailable: () => api.user_list(widget.session),
+          onCallSelected: () => api.event_attendance_presence_list(widget.session, event, role),
+          onCallAdd: (user) => api.event_attendance_presence_add(widget.session, event, user, role),
+          onCallRemove: (user) => api.event_attendance_presence_remove(widget.session, event, user, role),
         ),
       ),
     );
@@ -159,12 +159,12 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
   }
 
   Future<void> _submitEvent(Event event) async {
-    if (await api_owner.event_submit(widget.session, event) is! Success) return;
+    if (await api.event_submit(widget.session, event) is! Success) return;
     _update();
   }
 
   Future<void> _withdrawEvent(Event event) async {
-    if (await api_owner.event_withdraw(widget.session, event) is! Success) return;
+    if (await api.event_withdraw(widget.session, event) is! Success) return;
     _update();
   }
 

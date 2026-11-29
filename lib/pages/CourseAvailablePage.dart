@@ -1,4 +1,4 @@
-import 'package:cptclient/api/regular/course/course.dart' as server;
+import 'package:cptclient/api/course/moderator.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -29,7 +29,7 @@ class CourseAvailablePageState extends State<CourseAvailablePage> {
   }
 
   void _update() async {
-    Result<List<Course>> result_courses = await server.course_availability(widget.session);
+    Result<List<Course>> result_courses = await api.course_availability(widget.session);
     if (result_courses is! Success) return;
     setState(() => _courses = result_courses.unwrap());
   }

@@ -1,4 +1,4 @@
-import 'package:cptclient/api/regular/competence/competence.dart' as server;
+import 'package:cptclient/api/competence/competence.dart' as api;
 import 'package:cptclient/json/competence.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
@@ -31,13 +31,13 @@ class CompetenceSummaryPageState extends State<CompetenceSummaryPage> {
   }
 
   Future<void> _requestList() async {
-    Result<List<Competence>> result_competences = await server.competence_list(widget.session);
+    Result<List<Competence>> result_competences = await api.competence_list(widget.session);
     if (result_competences is! Success) return;
     setState(() => _competences = result_competences.unwrap());
   }
 
   Future<void> _requestSummary() async {
-    Result<List<(Skill, int)>> result_summary = await server.competence_summary(widget.session);
+    Result<List<(Skill, int)>> result_summary = await api.competence_summary(widget.session);
     if (result_summary is! Success) return;
     setState(() => _summary = result_summary.unwrap());
   }

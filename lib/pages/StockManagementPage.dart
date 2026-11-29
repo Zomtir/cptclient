@@ -1,7 +1,7 @@
-import 'package:cptclient/api/admin/inventory/inventory.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/anon/club.dart' as api_anon;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/inventory/inventory.dart' as api;
+import 'package:cptclient/api/inventory/item.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/session.dart';
@@ -36,7 +36,7 @@ class StockManagementPageState extends State<StockManagementPage> {
   }
 
   Future<void> _prepare() async {
-    Result<List<Club>> result_clubs = await api_anon.club_list();
+    Result<List<Club>> result_clubs = await api.club_list();
     if (result_clubs is! Success) {
       Navigator.pop(context);
       return;
@@ -58,7 +58,7 @@ class StockManagementPageState extends State<StockManagementPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Stock>> result_stocks = await api_admin.stock_list(
+    Result<List<Stock>> result_stocks = await api.stock_list(
       widget.session,
       _club,
       null,
@@ -73,7 +73,7 @@ class StockManagementPageState extends State<StockManagementPage> {
   }
 
   void _handleCreate() async {
-    Result<List<Item>> result_items = await api_admin.item_list(widget.session);
+    Result<List<Item>> result_items = await api.item_list(widget.session);
     if (result_items is! Success) return;
 
     Item? item;
@@ -100,7 +100,7 @@ class StockManagementPageState extends State<StockManagementPage> {
         minValue: stock.loaned,
         onConfirm: (int count) async {
           stock.owned = count;
-          await api_admin.stock_create(widget.session, stock);
+          await api.stock_create(widget.session, stock);
           _update();
         },
       ),
@@ -113,10 +113,10 @@ class StockManagementPageState extends State<StockManagementPage> {
       builder: (context) => CountEditDialog(
         initialValue: stock.owned,
         minValue: stock.loaned,
-        onDelete: () async => await api_admin.stock_delete(widget.session, stock),
+        onDelete: () async => await api.stock_delete(widget.session, stock),
         onConfirm: (int count) async {
           stock.owned = count;
-          await api_admin.stock_edit(widget.session, stock);
+          await api.stock_edit(widget.session, stock);
         },
       ),
     );
@@ -139,7 +139,7 @@ class StockManagementPageState extends State<StockManagementPage> {
   }
 
   void _handleLoan(Stock stock) async {
-    Result<List<User>> result_users = await api_regular.user_list(
+    Result<List<User>> result_users = await api.user_list(
       widget.session,
     );
     if (result_users is! Success) return;
@@ -152,7 +152,7 @@ class StockManagementPageState extends State<StockManagementPage> {
 
     if (user == null) return;
 
-    await api_admin.item_loan(widget.session, stock, user!);
+    await api.item_loan(widget.session, stock, user!);
     _update();
   }
 

@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/competence/competence.dart' as api_admin;
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/competence/competence.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/competence.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
@@ -42,15 +42,15 @@ class CompetenceOverviewPageState extends State<CompetenceOverviewPage> {
   void initState() {
     super.initState();
 
-    _ctrlUser.callItems = () => api_regular.user_list(widget.session);
-    //_ctrlJudge.callItems = () => api_regular.user_list(widget.session);
-    _ctrlSkill.callItems = () => api_anon.skill_list();
+    _ctrlUser.callItems = () => api.user_list(widget.session);
+    //_ctrlJudge.callItems = () => api.user_list(widget.session);
+    _ctrlSkill.callItems = () => api.skill_list();
 
     _update();
   }
 
   Future<void> _update() async {
-    Result<List<Competence>> result_competences = await api_admin.competence_list(
+    Result<List<Competence>> result_competences = await api.competence_list(
       widget.session,
       _ctrlUser.value,
       _ctrlSkill.value,

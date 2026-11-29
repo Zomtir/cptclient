@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
+import 'package:cptclient/api/club/club.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
@@ -35,7 +35,7 @@ class ClubStatisticMemberPageState extends State<ClubStatisticMemberPage> {
 
   void _update() async {
     // TODO lock during update
-    List<(User, int)> stats = (await api_admin.club_statistic_members(widget.session, widget.club, _ctrlDate.getDate())).unwrap();
+    List<(User, int)> stats = (await api.club_statistic_members(widget.session, widget.club, _ctrlDate.getDate())).unwrap();
     stats.sort((a, b) => a.$2.compareTo(b.$2));
     setState(() => this.stats = stats);
   }

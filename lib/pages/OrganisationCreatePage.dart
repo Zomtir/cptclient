@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/organisation/organisation.dart' as api_admin;
+import 'package:cptclient/api/organisation/organisation.dart' as api;
 import 'package:cptclient/json/organisation.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -50,7 +50,7 @@ class OrganisationCreatePageState extends State<OrganisationCreatePage> {
       name: _ctrlName.text,
     );
 
-    var result = await api_admin.organisation_create(widget.session, organisation);
+    var result = await api.organisation_create(widget.session, organisation);
     if (result is! Success) return;
 
     Navigator.pop(context);

@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/inventory/inventory.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/inventory/inventory.dart' as api;
+import 'package:cptclient/api/inventory/item.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/possession.dart';
 import 'package:cptclient/json/session.dart';
@@ -35,7 +35,7 @@ class PossessionUserManagementPageState extends State<PossessionUserManagementPa
   }
 
   Future<void> _prepare() async {
-    Result<List<User>> result_users = await api_regular.user_list(widget.session);
+    Result<List<User>> result_users = await api.user_list(widget.session);
     if (result_users is! Success) return;
 
     User? user;
@@ -54,7 +54,7 @@ class PossessionUserManagementPageState extends State<PossessionUserManagementPa
   }
 
   Future<void> _update() async {
-    Result<List<Possession>> result = await api_admin.possession_list(widget.session, _user!, null, null, null);
+    Result<List<Possession>> result = await api.possession_list(widget.session, _user!, null, null, null);
     if (result is! Success) return;
 
     setState(() {
@@ -65,12 +65,12 @@ class PossessionUserManagementPageState extends State<PossessionUserManagementPa
   }
 
   void _handleHandout(Possession possession) async {
-    await api_admin.item_handout(widget.session, possession);
+    await api.item_handout(widget.session, possession);
     _update();
   }
 
   void _handleRestock(Possession possession) async {
-    Result<List<Stock>> result_stocks = await api_admin.stock_list(widget.session, null, possession.item);
+    Result<List<Stock>> result_stocks = await api.stock_list(widget.session, null, possession.item);
     if (result_stocks is! Success) return;
 
     Stock? stock;
@@ -81,17 +81,17 @@ class PossessionUserManagementPageState extends State<PossessionUserManagementPa
 
     if (stock == null) return;
 
-    await api_admin.item_restock(widget.session, possession, stock!);
+    await api.item_restock(widget.session, possession, stock!);
     _update();
   }
 
   void _handleReturn(Possession possession) async {
-    await api_admin.item_return(widget.session, possession);
+    await api.item_return(widget.session, possession);
     _update();
   }
 
   void _handleCreate() async {
-    Result<List<Item>> result_items = await api_admin.item_list(widget.session);
+    Result<List<Item>> result_items = await api.item_list(widget.session);
     if (result_items is! Success) return;
 
     Item? item;
@@ -102,12 +102,12 @@ class PossessionUserManagementPageState extends State<PossessionUserManagementPa
 
     if (item == null) return;
 
-    await api_admin.possession_create(widget.session, _user!, item!);
+    await api.possession_create(widget.session, _user!, item!);
     _update();
   }
 
   void _handleDelete(Possession possession) async {
-    await api_admin.possession_delete(widget.session, possession);
+    await api.possession_delete(widget.session, possession);
     _update();
   }
 

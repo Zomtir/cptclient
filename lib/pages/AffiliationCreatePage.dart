@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/organisation/affiliation.dart' as api_admin;
+import 'package:cptclient/api/organisation/affiliation.dart' as api;
 import 'package:cptclient/json/affiliation.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -43,7 +43,7 @@ class AffiliationCreatePageState extends State<AffiliationCreatePage> {
     widget.affiliation.permission_team_date = _ctrlPermissionTeam.getDateTime();
     widget.affiliation.residency_move_date = _ctrlResidencyMove.getDateTime();
 
-    final result = await api_admin.affiliation_edit(widget.session, widget.affiliation);
+    final result = await api.affiliation_edit(widget.session, widget.affiliation);
     if (result is! Success) return;
 
     Navigator.pop(context);

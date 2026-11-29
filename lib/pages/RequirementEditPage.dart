@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
+import 'package:cptclient/api/course/imports.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/requirement.dart';
 import 'package:cptclient/json/session.dart';
@@ -34,7 +34,7 @@ class RequirementEditPageState extends State<RequirementEditPage> {
   @override
   void initState() {
     super.initState();
-    _ctrlSkill.callItems = api_anon.skill_list;
+    _ctrlSkill.callItems = api.skill_list;
     _applyInfo();
   }
 
@@ -59,13 +59,13 @@ class RequirementEditPageState extends State<RequirementEditPage> {
       return;
     }
 
-    var result = await api_admin.course_requirement_add(widget.session, widget.requirement);
+    var result = await api.course_requirement_add(widget.session, widget.requirement);
     if (result is! Success) return;
     Navigator.pop(context);
   }
 
   void _handleDelete() async {
-    var result = await api_admin.course_requirement_remove(widget.session, widget.requirement);
+    var result = await api.course_requirement_remove(widget.session, widget.requirement);
     if (result is! Success) return;
     Navigator.pop(context);
   }

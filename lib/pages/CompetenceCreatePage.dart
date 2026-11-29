@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/competence/competence.dart' as api_admin;
+import 'package:cptclient/api/competence/competence.dart' as api;
 import 'package:cptclient/json/competence.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
@@ -54,7 +54,7 @@ class CompetenceCreatePageState extends State<CompetenceCreatePage> {
       date: _ctrlDate.getDate(),
     );
 
-    var result = await api_admin.competence_create(widget.session, competence);
+    var result = await api.competence_create(widget.session, competence);
     if (result is! Success) return;
     Navigator.pop(context);
   }

@@ -1,5 +1,5 @@
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
-import 'package:cptclient/api/moderator/course/imports.dart' as api_moderator;
+import 'package:cptclient/api/course/imports.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
@@ -40,8 +40,8 @@ class CourseOverviewModerationPageState extends State<CourseOverviewModerationPa
   }
 
   void _update() async {
-    Result<List<Skill>> result_skills = await api_anon.skill_list();
-    Result<List<Course>> result_courses = await api_moderator.course_responsibility(widget.session, _isActive, _isPublic);
+    Result<List<Skill>> result_skills = await api.skill_list();
+    Result<List<Course>> result_courses = await api.course_responsibility(widget.session, _isActive, _isPublic);
 
     if (result_skills is! Success || result_courses is! Success) return;
 

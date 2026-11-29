@@ -1,4 +1,4 @@
-import 'package:cptclient/api/regular/inventory/inventory.dart' as api_regular;
+import 'package:cptclient/api/inventory/inventory.dart' as api;
 import 'package:cptclient/json/possession.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -27,7 +27,7 @@ class PossessionPersonalPageState extends State<PossessionPersonalPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Possession>> result = await api_regular.possession_list(widget.session, null, null);
+    Result<List<Possession>> result = await api.possession_list(widget.session, null, null);
     if (result is! Success) return;
 
     setState(() {

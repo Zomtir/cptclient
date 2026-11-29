@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
-import 'package:cptclient/api/regular/team/team.dart' as api_regular;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/team/team.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';
@@ -39,11 +39,11 @@ class ClubStatisticTeamPageState extends State<ClubStatisticTeamPage> {
   }
 
   void _update() async {
-    _ctrlTeam.callItems = () => api_regular.team_list(widget.session);
+    _ctrlTeam.callItems = () => api.team_list(widget.session);
 
     if (_ctrlTeam.value == null) return;
 
-    var result_stats = await api_admin.club_statistic_team(
+    var result_stats = await api.club_statistic_team(
       widget.session,
       widget.club,
       _ctrlDate.getDate(),

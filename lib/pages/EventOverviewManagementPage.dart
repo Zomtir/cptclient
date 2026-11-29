@@ -1,7 +1,6 @@
-import 'package:cptclient/api/admin/event/event.dart' as api_admin;
-import 'package:cptclient/api/anon/location.dart' as api_anon;
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/event/event.dart' as api;
+import 'package:cptclient/api/location/location.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/acceptance.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/location.dart';
@@ -53,7 +52,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
   }
 
   Future<void> _update() async {
-    Result<List<Event>> result_events = await api_admin.event_list(
+    Result<List<Event>> result_events = await api.event_list(
       widget.session,
       begin: _ctrlDateBegin.getDate(),
       end: _ctrlDateEnd.getDate(),
@@ -71,7 +70,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
   }
 
   Future<void> _requestLocations() async {
-    Result<List<Location>> result_locations = await api_anon.location_list();
+    Result<List<Location>> result_locations = await api.location_list();
     if (result_locations is! Success) return;
 
     setState(() {
@@ -81,22 +80,22 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
   }
 
   void _acceptEvent(Event event) async {
-    if (await api_admin.event_accept(widget.session, event) is! Success) return;
+    if (await api.event_accept(widget.session, event) is! Success) return;
     _update();
   }
 
   void _rejectEvent(Event event) async {
-    if (await api_admin.event_reject(widget.session, event) is! Success) return;
+    if (await api.event_reject(widget.session, event) is! Success) return;
     _update();
   }
 
   void _suspendEvent(Event event) async {
-    if (await api_admin.event_suspend(widget.session, event) is! Success) return;
+    if (await api.event_suspend(widget.session, event) is! Success) return;
     _update();
   }
 
   Future<void> _withdrawEvent(Event event) async {
-    if (await api_admin.event_withdraw(widget.session, event) is! Success) return;
+    if (await api.event_withdraw(widget.session, event) is! Success) return;
     _update();
   }
 
@@ -122,7 +121,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: event,
-          onSubmit: (session, event) => api_admin.event_create(session, event, null),
+          onSubmit: (session, event) => api.event_create(session, event, null),
         ),
       ),
     );
@@ -139,7 +138,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: newEvent,
-          onSubmit: api_regular.event_create,
+          onSubmit: api.event_create,
         ),
       ),
     );
@@ -234,7 +233,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
               AppInfoRowField<User>(
                 info: AppLocalizations.of(context)!.eventOwner,
                 element: _ctrlOwner,
-                callElements: () => api_regular.user_list(widget.session),
+                callElements: () => api.user_list(widget.session),
                 onChanged: (User? owner) => setState(() => _ctrlOwner = owner),
                 nullable: true,
               ),

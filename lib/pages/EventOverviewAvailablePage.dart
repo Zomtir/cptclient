@@ -1,5 +1,5 @@
-import 'package:cptclient/api/anon/location.dart' as api_anon;
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
+import 'package:cptclient/api/event/event.dart' as api;
+import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/acceptance.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/location.dart';
@@ -46,10 +46,10 @@ class EventOverviewAvailablePageState extends State<EventOverviewAvailablePage> 
   }
 
   Future<void> _update() async {
-    Result<List<Location>> result_locations = await api_anon.location_list();
+    Result<List<Location>> result_locations = await api.location_list();
     if (result_locations is! Success) return;
 
-    Result<List<Event>> result_events = await api_regular.event_list(
+    Result<List<Event>> result_events = await api.event_list(
       widget.session,
       begin: _ctrlDateBegin.getDate(),
       end: _ctrlDateEnd.getDate(),
@@ -75,7 +75,7 @@ class EventOverviewAvailablePageState extends State<EventOverviewAvailablePage> 
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: event,
-          onSubmit: api_regular.event_create,
+          onSubmit: api.event_create,
         ),
       ),
     );

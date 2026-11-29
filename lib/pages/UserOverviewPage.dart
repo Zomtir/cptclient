@@ -1,4 +1,4 @@
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/user/user_admin.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class UserOverviewPageState extends State<UserOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<User>> result_users = await api_admin.user_list(widget.session);
+    Result<List<User>> result_users = await api.user_list(widget.session);
     if (result_users is! Success) return;
     setState(() {
       _users = result_users.unwrap();

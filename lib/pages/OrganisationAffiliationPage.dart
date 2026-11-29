@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/organisation/affiliation.dart' as api_admin;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/organisation/affiliation.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/affiliation.dart';
 import 'package:cptclient/json/organisation.dart';
 import 'package:cptclient/json/session.dart';
@@ -34,7 +34,7 @@ class OrganisationAffiliationPageState extends State<OrganisationAffiliationPage
   }
 
   Future<void> _update() async {
-    Result<List<Affiliation>> result_affiliations = await api_admin.affiliation_list(widget.session, null, widget.organisation);
+    Result<List<Affiliation>> result_affiliations = await api.affiliation_list(widget.session, null, widget.organisation);
     if (result_affiliations is! Success) return;
     setState(() {
       _affiliations = result_affiliations.unwrap();
@@ -56,7 +56,7 @@ class OrganisationAffiliationPageState extends State<OrganisationAffiliationPage
   }
 
   Future<void> _handleCreate() async {
-    Result<List<User>> result_users = await api_regular.user_list(widget.session);
+    Result<List<User>> result_users = await api.user_list(widget.session);
     User? user;
     await showDialog(
       context: context,
@@ -65,7 +65,7 @@ class OrganisationAffiliationPageState extends State<OrganisationAffiliationPage
 
     if (user == null) return;
 
-    await api_admin.affiliation_create(widget.session, user!, widget.organisation);
+    await api.affiliation_create(widget.session, user!, widget.organisation);
     Affiliation affiliation = Affiliation.fromNew(user, widget.organisation);
     await Navigator.push(
       context,

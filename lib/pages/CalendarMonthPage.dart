@@ -1,4 +1,4 @@
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
+import 'package:cptclient/api/event/event.dart' as api;
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/occurrence.dart';
 import 'package:cptclient/json/session.dart';
@@ -45,7 +45,7 @@ class CalendarMonthPageState extends State<CalendarMonthPage> {
   }
 
   void _update() async {
-    var result = await api_regular.event_list(widget.session, begin: _monthFirst, end: _monthLast);
+    var result = await api.event_list(widget.session, begin: _monthFirst, end: _monthLast);
     if (result is! Success) return;
     _eventsAll = result.unwrap();
     _filterEvents();

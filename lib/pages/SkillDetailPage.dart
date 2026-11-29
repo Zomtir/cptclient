@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/skill/skill.dart' as api_admin;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -36,14 +36,14 @@ class SkillDetailPageState extends State<SkillDetailPage> {
       return;
     }
 
-    var result = await api_admin.skill_edit(widget.session, widget.skill);
+    var result = await api.skill_edit(widget.session, widget.skill);
     if (result is! Success) return;
 
     Navigator.pop(context);
   }
 
   void delete() async {
-    var result = await api_admin.skill_delete(widget.session, widget.skill);
+    var result = await api.skill_delete(widget.session, widget.skill);
     if (result is! Success) return;
 
     Navigator.pop(context);

@@ -8,9 +8,9 @@ import 'package:cptclient/json/session.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
-Future<Result<List<Location>>> location_list(UserSession session) async {
+Future<Result<List<Location>>> location_all(UserSession session) async {
   final response = await client.get(
-    uri('/admin/location_list'),
+    uri('/location/all'),
     headers: {
       'Token': session.token,
     },
@@ -23,9 +23,21 @@ Future<Result<List<Location>>> location_list(UserSession session) async {
   return Success(list);
 }
 
+Future<Result<List<Location>>> location_list() async {
+  final response = await client.get(
+    uri('/location/list'),
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Location>.from(it.map((model) => Location.fromJson(model)));
+  return Success(list);
+}
+
 Future<Result> location_create(UserSession session, Location location) async {
   final response = await client.post(
-    uri('/admin/location_create'),
+    uri('/location/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -38,9 +50,9 @@ Future<Result> location_create(UserSession session, Location location) async {
 }
 
 Future<Result> location_edit(UserSession session, Location location) async {
+  String locationID = location.id.toString();
   final response = await client.post(
-    uri('/admin/location_edit', {
-      'location_id': location.id.toString(),
+    uri('/location/$locationID/edit', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',

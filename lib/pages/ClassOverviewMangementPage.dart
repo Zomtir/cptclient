@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/event/event.dart' as api_admin;
+import 'package:cptclient/api/event/event.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/session.dart';
@@ -35,7 +35,7 @@ class ClassOverviewManagementPageState extends State<ClassOverviewManagementPage
   }
 
   Future<void> _update() async {
-    var result_events = await api_admin.event_list(widget.session, courseTrue: true, courseID: widget.course.id);
+    var result_events = await api.event_list(widget.session, courseTrue: true, courseID: widget.course.id);
     if (result_events is! Success) return;
 
     setState(() {
@@ -52,7 +52,7 @@ class ClassOverviewManagementPageState extends State<ClassOverviewManagementPage
           session: widget.session,
           event: Event.fromCourse(widget.course),
           onSubmit: (UserSession session, Event event) async {
-            var result = await api_admin.event_create(session, event, widget.course.id);
+            var result = await api.event_create(session, event, widget.course.id);
             if (result is Failure) return Failure();
             _update();
             return Success(());
@@ -71,7 +71,7 @@ class ClassOverviewManagementPageState extends State<ClassOverviewManagementPage
           event: Event.fromCourse(widget.course),
           isDraft: true,
           onSubmit: (UserSession session, Event event) async {
-            var result = await api_admin.event_create(session, event, widget.course.id);
+            var result = await api.event_create(session, event, widget.course.id);
             if (result is! Success) return false;
             _update();
             return true;

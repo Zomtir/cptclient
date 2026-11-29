@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/organisation/organisation.dart' as api_admin;
+import 'package:cptclient/api/organisation/organisation.dart' as api;
 import 'package:cptclient/json/organisation.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -30,7 +30,7 @@ class OrganisationOverviewPageState extends State<OrganisationOverviewPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<List<Organisation>> result_organisations = await api_admin.organisation_list(widget.session);
+    Result<List<Organisation>> result_organisations = await api.organisation_list(widget.session);
     if (result_organisations is! Success) return;
     if (!mounted) return;
     setState(() {

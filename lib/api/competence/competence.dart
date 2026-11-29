@@ -32,7 +32,7 @@ Future<Result<List<Competence>>> competence_list(UserSession session, User? user
 
 Future<Result<Competence>> competence_info(UserSession session, int competenceID) async {
   final response = await client.get(
-    uri('/admin/competence_info', {
+    uri('/competence/info', {
       'competence_id': competenceID.toString(),
     }),
     headers: {
@@ -49,7 +49,7 @@ Future<Result<Competence>> competence_info(UserSession session, int competenceID
 
 Future<Result> competence_create(UserSession session, Competence ranking) async {
   final response = await client.post(
-    uri('/admin/competence_create'),
+    uri('/competence/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -89,4 +89,19 @@ Future<Result> competence_delete(UserSession session, int competenceID) async {
 
   if (handleFailedResponse(response)) return Failure();
   return Success(());
+}
+
+Future<Result<List<(Skill, int)>>> competence_summary(UserSession session) async {
+  final response = await client.get(
+    uri('/competence/summary'),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<(Skill, int)>.from(it.map((model) => (Skill.fromJson(model[0]), model[1])));
+  return Success(list);
 }

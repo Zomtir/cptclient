@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/team/team.dart' as api_admin;
+import 'package:cptclient/api/team/team.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -30,7 +30,7 @@ class TeamOverviewPageState extends State<TeamOverviewPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<List<Team>> result = await api_admin.team_list(widget.session);
+    Result<List<Team>> result = await api.team_list(widget.session);
     if (result is! Success) return;
     setState(() {
       _teams = result.unwrap();
@@ -53,7 +53,7 @@ class TeamOverviewPageState extends State<TeamOverviewPage> {
   }
 
   Future<void> _handleSelect(Team team) async {
-    var result = await api_admin.team_info(widget.session, team.id);
+    var result = await api.team_info(widget.session, team.id);
     if (result is! Success) return;
 
     await Navigator.push(

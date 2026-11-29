@@ -1,4 +1,4 @@
-import 'package:cptclient/api/anon/course.dart' as api_anon;
+import 'package:cptclient/api/course.dart' as api;
 import 'package:cptclient/api/login.dart' as server;
 import 'package:cptclient/core/navigation.dart' as navi;
 import 'package:cptclient/json/course.dart';
@@ -28,7 +28,7 @@ class LoginCoursePageState extends State<LoginCoursePage> {
   }
 
   void _load() async {
-    var result = await api_anon.course_list();
+    var result = await api.course_list();
     if (result is! Success) return;
     setState(() => _cache = result.unwrap());
   }

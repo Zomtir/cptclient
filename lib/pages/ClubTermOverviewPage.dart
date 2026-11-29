@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/club/term.dart' as api_admin;
+import 'package:cptclient/api/club/term.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/term.dart';
@@ -30,7 +30,7 @@ class ClubTermOverviewPageState extends State<ClubTermOverviewPage> {
   }
 
   Future<void> update() async {
-    var result_terms = await api_admin.term_list(widget.session, widget.club);
+    var result_terms = await api.term_list(widget.session, widget.club);
     if (result_terms is! Success) return;
     setState(() {
       _terms = result_terms.unwrap();

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:cptclient/api/anon/club.dart' as api_anon;
+import 'package:cptclient/api/club.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/user.dart';
@@ -92,7 +92,7 @@ void billing_instructor_pdf(
   final doc = pw.Document(theme: docTheme);
 
   final int fiscal_year = date_from.year;
-  final clubBannerBytes = (await api_anon.club_banner(club.id)).unwrap();
+  final clubBannerBytes = (await api.club_banner(club.id)).unwrap();
 
   pw.Widget buildHeader() {
     return pw.Column(

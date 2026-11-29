@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/location/location.dart' as api_admin;
+import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class LocationOverviewPageState extends State<LocationOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Location>> result_locations = await api_admin.location_list(widget.session);
+    Result<List<Location>> result_locations = await api.location_all(widget.session);
     if (result_locations is! Success) return;
     setState(() {
       _locations = result_locations.unwrap();

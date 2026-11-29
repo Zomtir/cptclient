@@ -1,4 +1,4 @@
-import 'package:cptclient/api/anon/location.dart' as api_anon;
+import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/occurrence.dart';
@@ -63,7 +63,7 @@ class EventCreateBatchPageState extends State<EventCreateBatchPage> {
   }
 
   Future<void> _receiveLocations() async {
-    Result<List<Location>> result_locations = await api_anon.location_list();
+    Result<List<Location>> result_locations = await api.location_list();
     if (result_locations is! Success) return;
 
     setState(() {

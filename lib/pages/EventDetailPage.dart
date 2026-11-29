@@ -1,12 +1,9 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
-import 'package:cptclient/api/admin/event/imports.dart' as api_admin;
-import 'package:cptclient/api/anon/course.dart' as api_anon;
-import 'package:cptclient/api/anon/location.dart' as api_anon;
-import 'package:cptclient/api/anon/organisation.dart' as api_anon;
-import 'package:cptclient/api/moderator/event/imports.dart' as api_mod;
-import 'package:cptclient/api/owner/event/imports.dart' as api_owner;
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/course/course.dart' as api;
+import 'package:cptclient/api/course/imports.dart' as api;
+import 'package:cptclient/api/event/imports.dart' as api;
+import 'package:cptclient/api/location/location.dart' as api;
+import 'package:cptclient/api/organisation/organisation.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/confirmation.dart';
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/credential.dart';
@@ -103,33 +100,26 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _updateOwnership() async {
-    Result<bool>? result = await api_regular.event_owner_true(widget.session, widget.eventID);
+    Result<bool>? result = await api.event_owner_true(widget.session, widget.eventID);
     if (result is! Success) return;
     setState(() => _ownership = result.unwrap());
   }
 
   Future<void> _updateModeratorship() async {
-    Result<bool>? result = await api_regular.event_moderator_true(widget.session, widget.eventID);
+    Result<bool>? result = await api.event_moderator_true(widget.session, widget.eventID);
     if (result is! Success) return;
     setState(() => _moderatorship = result.unwrap());
   }
 
   Future<void> _updateEvent() async {
-    Result<Event>? result;
-    if (_adminship_read) {
-      result = await api_admin.event_info(widget.session, widget.eventID);
-    } else if (_ownership) {
-      result = await api_owner.event_info(widget.session, widget.eventID);
-    } else if (_moderatorship) {
-      result = await api_mod.event_info(widget.session, widget.eventID);
-    }
+    Result<Event>? result = await api.event_info(widget.session, widget.eventID);
 
     if (result is! Success) return;
-    setState(() => _event = result!.unwrap());
+    setState(() => _event = result.unwrap());
   }
 
   Future<void> _updateCredential() async {
-    Result<Credential> result_credential = await api_admin.event_credential(widget.session, widget.eventID);
+    Result<Credential> result_credential = await api.event_credential(widget.session, widget.eventID);
     if (result_credential is! Success) return;
     setState(() => _credential = result_credential.unwrap());
   }
@@ -148,18 +138,18 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   void _handleBookmark(bool bookmark) async {
-    await api_regular.event_bookmark_edit(widget.session, _event!, bookmark);
+    await api.event_bookmark_edit(widget.session, _event!, bookmark);
     _updateBookmark();
   }
 
   Future<void> _handleDelete() async {
     Result? result;
     if (_adminship_read) {
-      result = await api_admin.event_delete(widget.session, _event!);
+      result = await api.event_delete(widget.session, _event!);
     } else if (_ownership) {
-      result = await api_owner.event_delete(widget.session, _event!);
+      result = await api.event_delete(widget.session, _event!);
     } else if (_moderatorship) {
-      result = await api_mod.event_delete(widget.session, _event!);
+      result = await api.event_delete(widget.session, _event!);
     }
 
     if (result is! Success) return;
@@ -169,11 +159,11 @@ class EventDetailPageState extends State<EventDetailPage> {
   void _handleEvent() async {
     Result? result;
     if (_adminship_write) {
-      result = await api_admin.event_edit(widget.session, _event!);
+      result = await api.event_edit(widget.session, _event!);
     } else if (_ownership) {
-      result = await api_owner.event_edit(widget.session, _event!);
+      result = await api.event_edit(widget.session, _event!);
     } else if (_moderatorship) {
-      result = await api_mod.event_edit(widget.session, _event!);
+      result = await api.event_edit(widget.session, _event!);
     }
 
     if (result is! Success) return;
@@ -181,28 +171,28 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _handleOwners() async {
-    callAvailable() => api_regular.user_list(widget.session);
+    callAvailable() => api.user_list(widget.session);
     Future<Result<List<User>>> Function()? callSelected;
     Future<Result> Function(User)? callAdd;
     Future<Result> Function(User)? callRemove;
 
     if (_adminship_read) {
-      callSelected = () => api_admin.event_owner_list(widget.session, _event!);
+      callSelected = () => api.event_owner_list(widget.session, _event!);
     } else if (_ownership) {
-      callSelected = () => api_owner.event_owner_list(widget.session, _event!);
+      callSelected = () => api.event_owner_list(widget.session, _event!);
     } else if (_moderatorship) {
-      callSelected = () => api_mod.event_owner_list(widget.session, _event!);
+      callSelected = () => api.event_owner_list(widget.session, _event!);
     }
 
     if (_adminship_write) {
-      callAdd = (user) => api_admin.event_owner_add(widget.session, _event!, user);
-      callRemove = (user) => api_admin.event_owner_remove(widget.session, _event!, user);
+      callAdd = (user) => api.event_owner_add(widget.session, _event!, user);
+      callRemove = (user) => api.event_owner_remove(widget.session, _event!, user);
     } else if (_ownership) {
-      callAdd = (user) => api_owner.event_owner_add(widget.session, _event!, user);
-      callRemove = (user) => api_owner.event_owner_remove(widget.session, _event!, user);
+      callAdd = (user) => api.event_owner_add(widget.session, _event!, user);
+      callRemove = (user) => api.event_owner_remove(widget.session, _event!, user);
     } else if (_moderatorship) {
-      callAdd = (user) => api_mod.event_owner_add(widget.session, _event!, user);
-      callRemove = (user) => api_mod.event_owner_remove(widget.session, _event!, user);
+      callAdd = (user) => api.event_owner_add(widget.session, _event!, user);
+      callRemove = (user) => api.event_owner_remove(widget.session, _event!, user);
     }
 
     await Navigator.push(
@@ -224,16 +214,16 @@ class EventDetailPageState extends State<EventDetailPage> {
   Future<void> _handleOwnerSelf(bool makeOwner) async {
     if (_adminship_write) {
       makeOwner
-          ? api_admin.event_owner_add(widget.session, _event!, widget.session.user!)
-          : api_admin.event_owner_remove(widget.session, _event!, widget.session.user!);
+          ? api.event_owner_add(widget.session, _event!, widget.session.user!)
+          : api.event_owner_remove(widget.session, _event!, widget.session.user!);
     } else if (_ownership) {
       makeOwner
-          ? api_owner.event_owner_add(widget.session, _event!, widget.session.user!)
-          : api_owner.event_owner_remove(widget.session, _event!, widget.session.user!);
+          ? api.event_owner_add(widget.session, _event!, widget.session.user!)
+          : api.event_owner_remove(widget.session, _event!, widget.session.user!);
     } else if (_moderatorship) {
       makeOwner
-          ? api_mod.event_owner_add(widget.session, _event!, widget.session.user!)
-          : api_mod.event_owner_remove(widget.session, _event!, widget.session.user!);
+          ? api.event_owner_add(widget.session, _event!, widget.session.user!)
+          : api.event_owner_remove(widget.session, _event!, widget.session.user!);
     }
 
     _updateOwnership();
@@ -242,25 +232,25 @@ class EventDetailPageState extends State<EventDetailPage> {
   Future<void> _handleCourse() async {
     late final Result<List<Course>> resultItems;
     if (_adminship_read) {
-      resultItems = await api_admin.course_list(widget.session, active: true);
+      resultItems = await api.course_list(widget.session, active: true);
     } else if (_ownership) {
-      resultItems = await api_anon.course_list();
+      resultItems = await api.course_list();
     } else if (_moderatorship) {
-      resultItems = await api_anon.course_list();
+      resultItems = await api.course_list();
     }
     if (resultItems is! Success) return;
 
     late final Result<Course?> resultValue;
     if (_adminship_read) {
-      resultValue = await api_admin.event_course_info(widget.session, _event!);
+      resultValue = await api.event_course_info(widget.session, _event!);
     } else if (_ownership) {
-      resultValue = await api_owner.event_course_info(widget.session, _event!);
+      resultValue = await api.event_course_info(widget.session, _event!);
     } else if (_moderatorship) {
-      resultValue = await api_mod.event_course_info(widget.session, _event!);
+      resultValue = await api.event_course_info(widget.session, _event!);
     }
     if (resultValue is! Success) return;
 
-    callEdit(Course? course) => api_owner.event_course_edit(widget.session, _event!, course);
+    callEdit(Course? course) => api.event_course_edit(widget.session, _event!, course);
 
     showDialog(
       context: context,
@@ -281,25 +271,25 @@ class EventDetailPageState extends State<EventDetailPage> {
     Future<Result> Function(User)? callRemove;
 
     if (_adminship_read) {
-      callAvailable = () => api_admin.event_attendance_presence_pool(widget.session, _event!, role);
-      callSelected = () => api_admin.event_attendance_presence_list(widget.session, _event!, role);
+      callAvailable = () => api.event_attendance_presence_pool(widget.session, _event!, role);
+      callSelected = () => api.event_attendance_presence_list(widget.session, _event!, role);
     } else if (_ownership) {
-      callAvailable = () => api_owner.event_attendance_presence_pool(widget.session, _event!, role);
-      callSelected = () => api_owner.event_attendance_presence_list(widget.session, _event!, role);
+      callAvailable = () => api.event_attendance_presence_pool(widget.session, _event!, role);
+      callSelected = () => api.event_attendance_presence_list(widget.session, _event!, role);
     } else if (_moderatorship) {
-      callAvailable = () => api_mod.event_attendance_presence_pool(widget.session, _event!, role);
-      callSelected = () => api_mod.event_attendance_presence_list(widget.session, _event!, role);
+      callAvailable = () => api.event_attendance_presence_pool(widget.session, _event!, role);
+      callSelected = () => api.event_attendance_presence_list(widget.session, _event!, role);
     }
 
     if (_adminship_write) {
-      callAdd = (user) => api_admin.event_attendance_presence_add(widget.session, _event!, user, role);
-      callRemove = (user) => api_admin.event_attendance_presence_remove(widget.session, _event!, user, role);
+      callAdd = (user) => api.event_attendance_presence_add(widget.session, _event!, user, role);
+      callRemove = (user) => api.event_attendance_presence_remove(widget.session, _event!, user, role);
     } else if (_ownership) {
-      callAdd = (user) => api_owner.event_attendance_presence_add(widget.session, _event!, user, role);
-      callRemove = (user) => api_owner.event_attendance_presence_remove(widget.session, _event!, user, role);
+      callAdd = (user) => api.event_attendance_presence_add(widget.session, _event!, user, role);
+      callRemove = (user) => api.event_attendance_presence_remove(widget.session, _event!, user, role);
     } else if (_moderatorship) {
-      callAdd = (user) => api_mod.event_attendance_presence_add(widget.session, _event!, user, role);
-      callRemove = (user) => api_mod.event_attendance_presence_remove(widget.session, _event!, user, role);
+      callAdd = (user) => api.event_attendance_presence_add(widget.session, _event!, user, role);
+      callRemove = (user) => api.event_attendance_presence_remove(widget.session, _event!, user, role);
     }
 
     await Navigator.push(
@@ -323,28 +313,28 @@ class EventDetailPageState extends State<EventDetailPage> {
     Future<Result> Function(User)? callRemove;
 
     if (_adminship_read) {
-      callAvailable = () => api_regular.user_list(widget.session);
-      callSelected = () => api_admin.event_attendance_filter_list(widget.session, _event!.id, role);
+      callAvailable = () => api.user_list(widget.session);
+      callSelected = () => api.event_attendance_filter_list(widget.session, _event!.id, role);
     } else if (_ownership) {
-      callAvailable = () => api_regular.user_list(widget.session);
-      callSelected = () => api_owner.event_attendance_filter_list(widget.session, _event!.id, role);
+      callAvailable = () => api.user_list(widget.session);
+      callSelected = () => api.event_attendance_filter_list(widget.session, _event!.id, role);
     } else if (_moderatorship) {
-      callAvailable = () => api_regular.user_list(widget.session);
-      callSelected = () => api_mod.event_attendance_filter_list(widget.session, _event!.id, role);
+      callAvailable = () => api.user_list(widget.session);
+      callSelected = () => api.event_attendance_filter_list(widget.session, _event!.id, role);
     }
 
     if (_adminship_write) {
       callEdit = (user, access) =>
-          api_admin.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
-      callRemove = (user) => api_admin.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
+          api.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
+      callRemove = (user) => api.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
     } else if (_ownership) {
       callEdit = (user, access) =>
-          api_owner.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
-      callRemove = (user) => api_owner.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
+          api.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
+      callRemove = (user) => api.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
     } else if (_moderatorship) {
       callEdit = (user, access) =>
-          api_mod.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
-      callRemove = (user) => api_mod.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
+          api.event_attendance_filter_edit(widget.session, _event!.id, user.id, role, access);
+      callRemove = (user) => api.event_attendance_filter_remove(widget.session, _event!.id, user.id, role);
     }
 
     await Navigator.push(
@@ -365,11 +355,11 @@ class EventDetailPageState extends State<EventDetailPage> {
     Future<Result<List<User>>> Function()? callList;
 
     if (_adminship_read) {
-      callList = () => api_admin.event_attendance_registration_list(widget.session, _event!, role);
+      callList = () => api.event_attendance_registration_list(widget.session, _event!, role);
     } else if (_ownership) {
-      callList = () => api_owner.event_attendance_registration_list(widget.session, _event!, role);
+      callList = () => api.event_attendance_registration_list(widget.session, _event!, role);
     } else if (_moderatorship) {
-      callList = () => api_mod.event_attendance_registration_list(widget.session, _event!, role);
+      callList = () => api.event_attendance_registration_list(widget.session, _event!, role);
     }
 
     await Navigator.push(
@@ -393,7 +383,7 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _handleStatisticOrganisation() async {
-    Result<List<Organisation>> result_organisations = await api_anon.organisation_list();
+    Result<List<Organisation>> result_organisations = await api.organisation_list();
     if (result_organisations is! Success) return;
 
     Organisation? organisation;
@@ -420,7 +410,7 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _updateBookmark() async {
-    var result = await api_regular.event_bookmark_true(widget.session, widget.eventID);
+    var result = await api.event_bookmark_true(widget.session, widget.eventID);
     if (result is! Success) return;
 
     setState(() {
@@ -429,7 +419,7 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _updateAttendanceRegistration(String role) async {
-    Result<Confirmation?> result_registration = await api_regular.event_attendance_registration_info(
+    Result<Confirmation?> result_registration = await api.event_attendance_registration_info(
       widget.session,
       widget.eventID,
       role,
@@ -440,7 +430,7 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _updateAttendancePresence(String role) async {
-    Result<Valence?> result_presence = await api_regular.event_attendance_presence_true(
+    Result<Valence?> result_presence = await api.event_attendance_presence_true(
       widget.session,
       widget.eventID,
       role,
@@ -451,15 +441,15 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   void _handleAttendanceRegistration(String role, Confirmation? confirmation) async {
-    await api_regular.event_attendance_registration_edit(widget.session, widget.eventID, role, confirmation);
+    await api.event_attendance_registration_edit(widget.session, widget.eventID, role, confirmation);
     _updateAttendanceRegistration(role);
   }
 
   void _handleAttendancePresence(String role, Valence presence) async {
     if (presence == Valence.yes) {
-      await api_regular.event_attendance_presence_add(widget.session, _event!, role);
+      await api.event_attendance_presence_add(widget.session, _event!, role);
     } else {
-      await api_regular.event_attendance_presence_remove(widget.session, _event!, role);
+      await api.event_attendance_presence_remove(widget.session, _event!, role);
     }
     _updateAttendancePresence(role);
   }
@@ -618,7 +608,7 @@ class EventDetailPageState extends State<EventDetailPage> {
                           minLength: 5,
                           maxLength: 20,
                           onConfirm: (String pw) async {
-                            api_admin.event_password_edit(widget.session, _event!, pw);
+                            api.event_password_edit(widget.session, _event!, pw);
                             _updateCredential();
                           },
                         ),
@@ -709,7 +699,7 @@ class EventDetailPageState extends State<EventDetailPage> {
                   IconButton(
                     icon: Icon(Icons.edit),
                     onPressed: () async {
-                      var result_items = await api_anon.location_list();
+                      var result_items = await api.location_list();
                       if (result_items is! Success) return;
                       showDialog(
                         context: context,

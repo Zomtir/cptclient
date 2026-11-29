@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/discipline/discipline.dart' as api_admin;
+import 'package:cptclient/api/discipline/discipline.dart' as api;
 import 'package:cptclient/json/discipline.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -30,14 +30,14 @@ class DisciplineDetailPageState extends State<DisciplineDetailPage> {
       return;
     }
 
-    var result = await api_admin.discipline_edit(widget.session, widget.discipline);
+    var result = await api.discipline_edit(widget.session, widget.discipline);
     if (result is! Success) return;
 
     Navigator.pop(context);
   }
 
   void delete() async {
-    var result = await api_admin.discipline_delete(widget.session, widget.discipline);
+    var result = await api.discipline_delete(widget.session, widget.discipline);
     if (result is! Success) return;
 
     Navigator.pop(context);

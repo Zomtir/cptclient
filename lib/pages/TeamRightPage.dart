@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/team/team.dart' as server;
+import 'package:cptclient/api/team/team.dart' as server;
 import 'package:cptclient/json/right.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';

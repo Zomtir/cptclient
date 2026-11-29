@@ -6,6 +6,7 @@ import 'package:cptclient/core/client.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
+import 'package:cptclient/json/valence.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
@@ -121,6 +122,24 @@ Future<Result<List<User>>> event_attendance_presence_list(UserSession session, E
   Iterable it = json.decode(utf8.decode(response.bodyBytes));
   var list = List<User>.from(it.map((data) => User.fromJson(data)));
   return Success(list);
+}
+
+Future<Result<Valence?>> event_attendance_presence_true(UserSession session, int eventID, String role) async {
+  final response = await client.get(
+    uri('/regular/event_attendance_presence_true', {
+      'event_id': eventID.toString(),
+      'role': role,
+    }),
+    headers: {
+      'Accept': 'application/json; charset=utf-8',
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  bool isTrue = json.decode(utf8.decode(response.bodyBytes)) as bool;
+  return Success(Valence.fromBool(isTrue));
 }
 
 Future<Result> event_attendance_presence_add(UserSession session, Event event, User user, String role) async {

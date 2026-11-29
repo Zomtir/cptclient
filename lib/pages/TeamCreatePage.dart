@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/team/team.dart' as api_admin;
+import 'package:cptclient/api/team/team.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -70,7 +70,7 @@ class TeamCreatePageState extends State<TeamCreatePage> {
 
     _gatherTeam();
 
-    Result result = await api_admin.team_create(widget.session, widget.team);
+    Result result = await api.team_create(widget.session, widget.team);
 
     if (result is! Success) return;
     Navigator.pop(context);

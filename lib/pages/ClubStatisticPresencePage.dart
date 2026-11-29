@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/user/user_admin.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/role.dart';
@@ -61,7 +61,7 @@ class ClubStatisticPresencePageState extends State<ClubStatisticPresencePage> {
   }
 
   void _update() async {
-    Result<List<Event>> result = await api_admin.club_statistic_attendance(
+    Result<List<Event>> result = await api.club_statistic_attendance(
       widget.session,
       widget.club.id,
       _ctrlUser.id,
@@ -90,7 +90,7 @@ class ClubStatisticPresencePageState extends State<ClubStatisticPresencePage> {
   }
 
   Future<void> _handlePresenceAccounting() async {
-    Result<User> result_user_detailed = await api_admin.user_detailed(widget.session, _ctrlUser.id);
+    Result<User> result_user_detailed = await api.user_detailed(widget.session, _ctrlUser.id);
     if (result_user_detailed is! Success) return;
 
     await Navigator.push(
@@ -167,7 +167,7 @@ class ClubStatisticPresencePageState extends State<ClubStatisticPresencePage> {
                   IconButton(
                     icon: Icon(Icons.edit),
                     onPressed: () async {
-                      var result = await api_admin.user_list(widget.session);
+                      var result = await api.user_list(widget.session);
                       if (result is! Success) return;
                       var users = result.unwrap();
                       users.sort();

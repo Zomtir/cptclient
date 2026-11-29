@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/club/term.dart' as api_admin;
-import 'package:cptclient/api/admin/club/term_discipline.dart' as api_admin;
-import 'package:cptclient/api/admin/discipline/discipline.dart' as api_admin;
+import 'package:cptclient/api/club/term.dart' as api;
+import 'package:cptclient/api/club/term_discipline.dart' as api;
+import 'package:cptclient/api/discipline/discipline.dart' as api;
 import 'package:cptclient/json/discipline.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/term.dart';
@@ -44,10 +44,10 @@ class TermDetailPageState extends State<TermDetailPage> {
 
   void update() async {
     setState(() => _locked = true);
-    var result = await api_admin.term_info(widget.session, widget.termID);
+    var result = await api.term_info(widget.session, widget.termID);
     if (result is! Success) return;
 
-    Result<List<Discipline>> result_discipline = await api_admin.discipline_list(widget.session);
+    Result<List<Discipline>> result_discipline = await api.discipline_list(widget.session);
     if (result_discipline is! Success) return;
 
     setState(() {
@@ -59,12 +59,12 @@ class TermDetailPageState extends State<TermDetailPage> {
   }
 
   void submit() async {
-    await api_admin.term_edit(widget.session, _term!);
+    await api.term_edit(widget.session, _term!);
     update();
   }
 
   void _deleteTerm() async {
-    var result = await api_admin.term_delete(widget.session, widget.termID);
+    var result = await api.term_delete(widget.session, widget.termID);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -145,9 +145,9 @@ class TermDetailPageState extends State<TermDetailPage> {
               disciplines: _disciplines ?? [],
               termDisciplines: _term!.disciplines ?? [],
               onChanged: update,
-              onCreate: (td) => api_admin.term_discipline_create(widget.session, _term!.id, td),
-              onEdit: (td) => api_admin.term_discipline_edit(widget.session, td),
-              onDelete: (td) => api_admin.term_discipline_delete(widget.session, td.id),
+              onCreate: (td) => api.term_discipline_create(widget.session, _term!.id, td),
+              onEdit: (td) => api.term_discipline_edit(widget.session, td),
+              onDelete: (td) => api.term_discipline_delete(widget.session, td.id),
             ),
           ),
         ],

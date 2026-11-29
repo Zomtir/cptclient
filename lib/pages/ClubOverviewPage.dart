@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
+import 'package:cptclient/api/club/club.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -29,7 +29,7 @@ class ClubOverviewPageState extends State<ClubOverviewPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    var result = await api_admin.club_list(widget.session);
+    var result = await api.club_list(widget.session);
     if (!mounted) return;
     setState(() {
       _clubs = result.unwrap();

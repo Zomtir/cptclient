@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
-import 'package:cptclient/api/anon/organisation.dart' as api_anon;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/organisation/organisation.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/organisation.dart';
 import 'package:cptclient/json/session.dart';
@@ -46,19 +46,19 @@ class ClubDetailPageState extends State<ClubDetailPage> {
 
   void update() async {
     _locked = true;
-    var result = await api_admin.club_info(widget.session, widget.clubID);
+    var result = await api.club_info(widget.session, widget.clubID);
     if (result is! Success) return;
     setState(() => club = result.unwrap());
     _locked = false;
   }
 
   void submit() async {
-    await api_admin.club_edit(widget.session, club!);
+    await api.club_edit(widget.session, club!);
     update();
   }
 
   void _handleDelete() async {
-    var result = await api_admin.club_delete(widget.session, widget.clubID);
+    var result = await api.club_delete(widget.session, widget.clubID);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -115,7 +115,7 @@ class ClubDetailPageState extends State<ClubDetailPage> {
   }
 
   Future<void> _handleStatisticOrganisation() async {
-    var result_organisations = await api_anon.organisation_list();
+    var result_organisations = await api.organisation_list(widget.session);
     if (result_organisations is! Success) return;
     Organisation? organisation;
 

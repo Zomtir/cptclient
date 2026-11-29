@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/club/club.dart' as api_admin;
+import 'package:cptclient/api/club/club.dart' as api;
 import 'package:cptclient/json/affiliation.dart';
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/organisation.dart';
@@ -39,7 +39,7 @@ class ClubStatisticOrganisationPageState extends State<ClubStatisticOrganisation
   }
 
   void _update() async {
-    Result<List<Affiliation>> result_stats = await api_admin.club_statistic_organisation(
+    Result<List<Affiliation>> result_stats = await api.club_statistic_organisation(
       widget.session,
       widget.club,
       widget.organisation,

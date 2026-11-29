@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/discipline/discipline.dart' as api_admin;
+import 'package:cptclient/api/discipline/discipline.dart' as api;
 import 'package:cptclient/json/discipline.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class DisciplineOverviewPageState extends State<DisciplineOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Discipline>> result = await api_admin.discipline_list(widget.session);
+    Result<List<Discipline>> result = await api.discipline_list(widget.session);
     if (result is! Success) return;
     setState(() {
       _disciplines = result.unwrap();

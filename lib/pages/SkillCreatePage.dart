@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/skill/skill.dart' as api_admin;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -52,7 +52,7 @@ class SkillCreatePageState extends State<SkillCreatePage> {
     skill.min = _ctrlRange.start as int;
     skill.max = _ctrlRange.end as int;
 
-    var result = await api_admin.skill_create(widget.session, skill);
+    var result = await api.skill_create(widget.session, skill);
     if (result is! Success) return;
 
     Navigator.pop(context);

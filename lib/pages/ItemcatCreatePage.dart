@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/inventory/itemcat.dart' as api_admin;
+import 'package:cptclient/api/inventory/itemcat.dart' as api;
 import 'package:cptclient/json/itemcat.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -33,7 +33,7 @@ class ItemcatCreatePageState extends State<ItemcatCreatePage> {
     ItemCategory itemcat = ItemCategory.fromVoid();
     itemcat.name = _ctrlName.text;
 
-    var result = await api_admin.itemcat_create(widget.session, itemcat);
+    var result = await api.itemcat_create(widget.session, itemcat);
     if (result is! Success) return;
 
     Navigator.pop(context);

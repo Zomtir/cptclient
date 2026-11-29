@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/skill/skill.dart' as api_admin;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/skill.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class SkillOverviewPageState extends State<SkillOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Skill>> result = await api_admin.skill_list(widget.session);
+    Result<List<Skill>> result = await api.skill_all(widget.session);
     if (result is! Success) return;
     setState(() {
       _skills = result.unwrap();

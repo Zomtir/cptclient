@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/organisation/organisation.dart' as api_admin;
+import 'package:cptclient/api/organisation/organisation.dart' as api;
 import 'package:cptclient/json/organisation.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -43,12 +43,12 @@ class OrganisationDetailPageState extends State<OrganisationDetailPage> {
       return;
     }
 
-    var result = await api_admin.organisation_edit(widget.session, widget.organisation);
+    var result = await api.organisation_edit(widget.session, widget.organisation);
     if (result is! Success) return;
   }
 
   void _handleDelete() async {
-    var result = await api_admin.organisation_delete(widget.session, widget.organisation);
+    var result = await api.organisation_delete(widget.session, widget.organisation);
     if (result is! Success) return;
     Navigator.pop(context);
   }

@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
+import 'package:cptclient/api/course/imports.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -75,9 +75,9 @@ class CourseEditPageState extends State<CourseEditPage> {
 
     Result result;
     if (widget.isDraft) {
-      result = await api_admin.course_create(widget.session, widget.course);
+      result = await api.course_create(widget.session, widget.course);
     } else {
-      result = await api_admin.course_edit(widget.session, widget.course);
+      result = await api.course_edit(widget.session, widget.course);
     }
 
     if (result is! Success) return;

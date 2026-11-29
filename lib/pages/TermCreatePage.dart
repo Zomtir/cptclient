@@ -1,6 +1,6 @@
-import 'package:cptclient/api/admin/club/term.dart' as api_admin;
-import 'package:cptclient/api/anon/club.dart' as api_anon;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/club/term.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/club.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/term.dart';
@@ -49,8 +49,8 @@ class TermCreatePageState extends State<TermCreatePage> {
   }
 
   Future<void> _update() async {
-    _ctrlTermUser.callItems = () => api_regular.user_list(widget.session);
-    _ctrlTermClub.callItems = () => api_anon.club_list();
+    _ctrlTermUser.callItems = () => api.user_list(widget.session);
+    _ctrlTermClub.callItems = () => api.club_list();
   }
 
   void _submit() async {
@@ -71,7 +71,7 @@ class TermCreatePageState extends State<TermCreatePage> {
       end: _ctrlTermEnd.getDateTime(),
     );
 
-    var result = await api_admin.term_create(widget.session, term);
+    var result = await api.term_create(widget.session, term);
     if (result is! Success) return;
 
     Navigator.pop(context);

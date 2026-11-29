@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/event/event.dart' as api_admin;
-import 'package:cptclient/api/anon/skill.dart' as api_anon;
+import 'package:cptclient/api/event/event.dart' as api;
+import 'package:cptclient/api/skill/skill.dart' as api;
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/session.dart';
@@ -42,7 +42,7 @@ class EventStatisticPacklistPageState extends State<EventStatisticPacklistPage> 
   }
 
   void _prepare() async {
-    Result<List<Skill>> result_skills = await api_anon.skill_list();
+    Result<List<Skill>> result_skills = await api.skill_list();
     if (result_skills is! Success) return;
     Skill? skill;
     await showDialog(
@@ -60,7 +60,7 @@ class EventStatisticPacklistPageState extends State<EventStatisticPacklistPage> 
   }
 
   void _update() async {
-    var result = await api_admin.event_statistic_packlist(
+    var result = await api.event_statistic_packlist(
       widget.session,
       widget.event,
       _ctrlSkill.id,

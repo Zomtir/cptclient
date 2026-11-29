@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/location/location.dart' as api_admin;
+import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -50,7 +50,7 @@ class LocationCreatePageState extends State<LocationCreatePage> {
     location.name = _ctrlName.text;
     location.description = _ctrlDescription.text;
 
-    var result = await api_admin.location_create(widget.session, location);
+    var result = await api.location_create(widget.session, location);
     if (result is! Success) return;
 
     Navigator.pop(context);

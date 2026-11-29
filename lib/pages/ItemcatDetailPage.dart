@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/inventory/itemcat.dart' as api_admin;
+import 'package:cptclient/api/inventory/itemcat.dart' as api;
 import 'package:cptclient/json/itemcat.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -53,13 +53,13 @@ class ItemcatDetailPageState extends State<ItemcatDetailPage> {
       return;
     }
 
-    var result = await api_admin.itemcat_edit(widget.session, widget.category);
+    var result = await api.itemcat_edit(widget.session, widget.category);
     if (result is! Success) return;
     Navigator.pop(context);
   }
 
   void delete() async {
-    var result = await api_admin.itemcat_delete(widget.session, widget.category);
+    var result = await api.itemcat_delete(widget.session, widget.category);
     if (result is! Success) return;
     Navigator.pop(context);
   }

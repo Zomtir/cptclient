@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/event/event.dart' as api_admin;
+import 'package:cptclient/api/event/event.dart' as api;
 import 'package:cptclient/json/affiliation.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/gender.dart';
@@ -34,7 +34,7 @@ class EventStatisticOrganisationPageState extends State<EventStatisticOrganisati
   }
 
   void _update() async {
-    var result = await api_admin.event_statistic_organisation(widget.session, widget.event, widget.organisation);
+    var result = await api.event_statistic_organisation(widget.session, widget.event, widget.organisation);
 
     if (result is! Success) {
       Navigator.of(context).pop();

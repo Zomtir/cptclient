@@ -1,7 +1,7 @@
-import 'package:cptclient/api/admin/course/imports.dart' as api_admin;
-import 'package:cptclient/api/anon/club.dart' as api_anon;
-import 'package:cptclient/api/regular/team/team.dart' as api_regular;
-import 'package:cptclient/api/user/user.dart' as api_regular;
+import 'package:cptclient/api/club/club.dart' as api;
+import 'package:cptclient/api/course/imports.dart' as api;
+import 'package:cptclient/api/team/team.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/team.dart';
@@ -47,7 +47,7 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
           session: widget.session,
           course: widget.course,
           isDraft: false,
-          onSubmit: api_admin.course_edit,
+          onSubmit: api.course_edit,
         ),
       ),
     );
@@ -63,14 +63,14 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
           session: widget.session,
           course: newCourse,
           isDraft: true,
-          onSubmit: api_admin.course_create,
+          onSubmit: api.course_create,
         ),
       ),
     );
   }
 
   Future<void> _handleDelete() async {
-    var result = await api_admin.course_delete(widget.session, widget.course);
+    var result = await api.course_delete(widget.session, widget.course);
     if (result is! Success) return;
     Navigator.pop(context);
   }
@@ -95,9 +95,9 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
         builder: (context) => CourseClubEditPage(
           session: widget.session,
           course: widget.course,
-          callList: () => api_anon.club_list(),
-          callInfo: () => api_admin.course_club_info(widget.session, widget.course),
-          callEdit: (club) => api_admin.course_club_edit(widget.session, widget.course, club),
+          callList: () => api.club_list(),
+          callInfo: () => api.course_club_info(widget.session, widget.course),
+          callEdit: (club) => api.course_club_edit(widget.session, widget.course, club),
         ),
       ),
     );
@@ -109,10 +109,10 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
       MaterialPageRoute(
         builder: (context) => SelectionPage<User>(
           title: AppLocalizations.of(context)!.pageCourseModerators,
-          onCallAvailable: () => api_regular.user_list(widget.session),
-          onCallSelected: () => api_admin.course_moderator_list(widget.session, widget.course.id),
-          onCallAdd: (user) => api_admin.course_moderator_add(widget.session, widget.course.id, user.id),
-          onCallRemove: (user) => api_admin.course_moderator_remove(widget.session, widget.course.id, user.id),
+          onCallAvailable: () => api.user_list(widget.session),
+          onCallSelected: () => api.course_moderator_list(widget.session, widget.course.id),
+          onCallAdd: (user) => api.course_moderator_add(widget.session, widget.course.id, user.id),
+          onCallRemove: (user) => api.course_moderator_remove(widget.session, widget.course.id, user.id),
         ),
       ),
     );
@@ -133,12 +133,12 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
       MaterialPageRoute(
         builder: (context) => FilterPage<Team>(
           title: AppLocalizations.of(context)!.pageCourseAttendanceSieves,
-          onCallAvailable: () => api_regular.team_list(widget.session),
-          onCallSelected: () => api_admin.course_attendance_sieve_list(widget.session, widget.course.id, role),
+          onCallAvailable: () => api.team_list(widget.session),
+          onCallSelected: () => api.course_attendance_sieve_list(widget.session, widget.course.id, role),
           onCallEdit: (team, access) =>
-              api_admin.course_attendance_sieve_edit(widget.session, widget.course.id, team.id, role, access),
+              api.course_attendance_sieve_edit(widget.session, widget.course.id, team.id, role, access),
           onCallRemove: (team) =>
-              api_admin.course_attendance_sieve_remove(widget.session, widget.course.id, team.id, role),
+              api.course_attendance_sieve_remove(widget.session, widget.course.id, team.id, role),
         ),
       ),
     );
@@ -165,9 +165,9 @@ class CourseDetailManagementPageState extends State<CourseDetailManagementPage> 
           course: widget.course,
           role: role,
           title: AppLocalizations.of(context)!.pageCourseStatisticAttendance,
-          presence: () => api_admin.course_statistic_attendance(widget.session, widget.course.id, role),
+          presence: () => api.course_statistic_attendance(widget.session, widget.course.id, role),
           presence1: (int ownerID) =>
-              api_admin.course_statistic_attendance1(widget.session, widget.course.id, ownerID, role),
+              api.course_statistic_attendance1(widget.session, widget.course.id, ownerID, role),
         ),
       ),
     );

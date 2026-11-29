@@ -1,4 +1,4 @@
-import 'package:cptclient/api/admin/organisation/affiliation.dart' as api_admin;
+import 'package:cptclient/api/organisation/affiliation.dart' as api;
 import 'package:cptclient/json/affiliation.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -26,12 +26,12 @@ class AffiliationDetailPageState extends State<AffiliationDetailPage> {
   AffiliationDetailPageState();
 
   void _submit() async {
-    final result = await api_admin.affiliation_edit(widget.session, widget.affiliation);
+    final result = await api.affiliation_edit(widget.session, widget.affiliation);
     if (result is! Success) return;
   }
 
   void _handleDelete() async {
-    var result = await api_admin.affiliation_delete(widget.session, widget.affiliation);
+    var result = await api.affiliation_delete(widget.session, widget.affiliation);
     if (result is! Success) return;
     Navigator.pop(context);
   }

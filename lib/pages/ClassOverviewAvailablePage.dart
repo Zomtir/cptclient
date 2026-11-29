@@ -1,4 +1,4 @@
-import 'package:cptclient/api/regular/event/event.dart' as api_regular;
+import 'package:cptclient/api/event/event.dart' as api;
 import 'package:cptclient/json/course.dart';
 import 'package:cptclient/json/event.dart';
 import 'package:cptclient/json/session.dart';
@@ -38,7 +38,7 @@ class ClassOverviewAvailablePageState
   }
 
   Future<void> _getCourseEvents() async {
-    var result = await api_regular.event_list(
+    var result = await api.event_list(
       widget.session,
       courseTrue: true,
       courseID: widget.course.id,

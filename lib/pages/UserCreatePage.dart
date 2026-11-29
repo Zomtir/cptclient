@@ -1,4 +1,4 @@
-import 'package:cptclient/api/user/user_admin.dart' as api_admin;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
@@ -63,7 +63,7 @@ class UserCreatePageState extends State<UserCreatePage> {
     user.nickname = _ctrlNickname.text.isNotEmpty ? _ctrlNickname.text : null;
     user.note = _ctrlNote.text.isNotEmpty ? _ctrlNote.text : null;
 
-    var result = await api_admin.user_create(widget.session, user);
+    var result = await api.user_create(widget.session, user);
     if (result is! Success) return;
 
     Navigator.pop(context);

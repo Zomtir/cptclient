@@ -1,5 +1,5 @@
-import 'package:cptclient/api/admin/inventory/item.dart' as api_admin;
-import 'package:cptclient/api/admin/inventory/itemcat.dart' as api_admin;
+import 'package:cptclient/api/inventory/item.dart' as api;
+import 'package:cptclient/api/inventory/itemcat.dart' as api;
 import 'package:cptclient/json/item.dart';
 import 'package:cptclient/json/itemcat.dart';
 import 'package:cptclient/json/session.dart';
@@ -40,7 +40,7 @@ class ItemCreatePageState extends State<ItemCreatePage> {
   }
 
   Future<void> _update() async {
-    _ctrlCategory.callItems = () => api_admin.itemcat_list(widget.session);
+    _ctrlCategory.callItems = () => api.itemcat_list(widget.session);
   }
 
   void _handleSubmit() async {
@@ -53,7 +53,7 @@ class ItemCreatePageState extends State<ItemCreatePage> {
     item.name = _ctrlName.text;
     item.category = _ctrlCategory.value;
 
-    var result = await api_admin.item_create(widget.session, item);
+    var result = await api.item_create(widget.session, item);
     if (result is! Success) return;
 
     Navigator.pop(context);
