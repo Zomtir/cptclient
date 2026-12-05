@@ -34,7 +34,7 @@ class MemberProfilePageState extends State<MemberProfilePage> {
   }
 
   void _update() async {
-    Result<Credential> credential = await api.user_password_info(widget.session);
+    Result<Credential> credential = await api.user_password_info(widget.session, widget.session.user!.id);
 
     if (credential is Failure) return;
 
@@ -70,7 +70,7 @@ class MemberProfilePageState extends State<MemberProfilePage> {
                         context: context,
                         builder: (context) => PasswordEditDialog(initialValue: credential, onConfirm: (Credential? cr) async {
                           if (cr == null) return;
-                          api.user_password_edit(widget.session, cr.password!, cr.salt!);
+                          api.user_password_edit(widget.session, widget.session.user!, cr.password!, cr.salt!);
                           _update();
                         },),
 

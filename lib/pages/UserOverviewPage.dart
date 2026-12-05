@@ -1,4 +1,4 @@
-import 'package:cptclient/api/user/user_admin.dart' as api;
+import 'package:cptclient/api/user/user.dart' as api;
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/json/user.dart';
 import 'package:cptclient/l10n/app_localizations.dart';

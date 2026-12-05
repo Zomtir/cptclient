@@ -11,7 +11,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<User>>> event_owner_list(UserSession session, Event event) async {
   final response = await client.get(
-    uri('/admin/event_owner_list', {
+    uri('/event/owner_list', {
       'event_id': event.id.toString(),
     }),
     headers: {
@@ -28,7 +28,7 @@ Future<Result<List<User>>> event_owner_list(UserSession session, Event event) as
 
 Future<Result> event_owner_add(UserSession session, Event event, User user) async {
   final response = await client.head(
-    uri('/admin/event_owner_add', {
+    uri('/event/owner_add', {
       'event_id': event.id.toString(),
       'user_id': user.id.toString(),
     }),
@@ -43,7 +43,7 @@ Future<Result> event_owner_add(UserSession session, Event event, User user) asyn
 
 Future<Result> event_owner_remove(UserSession session, Event event, User user) async {
   final response = await client.head(
-    uri('/admin/event_owner_remove', {
+    uri('/event/owner_remove', {
       'event_id': event.id.toString(),
       'user_id': user.id.toString(),
     }),

@@ -29,7 +29,7 @@ Future<Result<List<Event>>> event_list(UserSession session,
     int? courseID,
     int? ownerID}) async {
   final response = await client.get(
-    uri('/admin/event_list', {
+    uri('/event/list', {
       'begin': formatWebDateTime(begin?.toUtc()),
       'end': formatWebDateTime(end?.toUtc()),
       'location_id': location?.id.toString(),
@@ -53,7 +53,7 @@ Future<Result<List<Event>>> event_list(UserSession session,
 
 Future<Result<Event>> event_info(UserSession session, int eventID) async {
   final response = await client.get(
-    uri('/admin/event_info', {
+    uri('/event/info', {
       'event_id': eventID.toString(),
     }),
     headers: {
@@ -68,7 +68,7 @@ Future<Result<Event>> event_info(UserSession session, int eventID) async {
 
 Future<Result<Credential>> event_credential(UserSession session, int eventID) async {
   final response = await client.get(
-    uri('/admin/event_credential', {
+    uri('/event/credential', {
       'event_id': eventID.toString(),
     }),
     headers: {
@@ -83,9 +83,27 @@ Future<Result<Credential>> event_credential(UserSession session, int eventID) as
   return Success(object);
 }
 
-Future<Result> event_create(UserSession session, Event event, int? courseID) async {
+Future<Result> event_create(UserSession session, Event event, {int? courseID}) async {
   final response = await client.post(
-    uri('/admin/event_create', {
+    uri('/event/create', {
+      'course_id': courseID?.toString(),
+    }),
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Token': session.token,
+    },
+    body: json.encode(event),
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+  return Success(());
+}
+
+Future<Result> event_draft(UserSession session, Event event, int? courseID) async {
+  if (event.key.isEmpty) return Failure();
+
+  final response = await client.post(
+    uri('/event/draft', {
       'course_id': courseID?.toString(),
     }),
     headers: {
@@ -101,7 +119,7 @@ Future<Result> event_create(UserSession session, Event event, int? courseID) asy
 
 Future<Result> event_edit(UserSession session, Event event) async {
   final response = await client.post(
-    uri('/admin/event_edit', {
+    uri('/event/edit', {
       'event_id': event.id.toString(),
     }),
     headers: {
@@ -115,11 +133,65 @@ Future<Result> event_edit(UserSession session, Event event) async {
   return Success(());
 }
 
+Future<Result<()>> event_delete(UserSession session, Event event) async {
+  final response = await client.delete(
+    uri('/event/${event.id}/delete', {
+    }),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+  return Success(());
+}
+
+Future<Result<()>> event_submit(UserSession session, Event event) async {
+  final response = await client.head(
+    uri('/event/${event.id}/acceptance/submit', {
+    }),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+  return Success(());
+}
+
+Future<Result<()>> event_withdraw(UserSession session, Event event) async {
+  final response = await client.head(
+    uri('/event/${event.id}/acceptance/withdraw', {
+    }),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+  return Success(());
+}
+
+Future<Result> event_acceptance_edit(UserSession session, Event event, Acceptance acceptance) async {
+  final response = await client.post(
+    uri('/event/${event.id}/acceptance/edit', {
+      'event_id': acceptance,
+    }),
+    headers: {
+      'Token': session.token,
+    },
+    body: utf8.encode(acceptance.toString()),
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+  return Success(());
+}
+
 Future<Result> event_password_edit(UserSession session, Event event, String password) async {
   if (password.isEmpty) return Failure();
 
   final response = await client.post(
-    uri('/admin/event_password_edit', {
+    uri('/event/password_edit', {
       'event_id': event.id.toString(),
     }),
     headers: {
@@ -135,7 +207,7 @@ Future<Result> event_password_edit(UserSession session, Event event, String pass
 
 Future<Result<Course?>> event_course_info(UserSession session, Event event) async {
   final response = await client.get(
-    uri('/admin/event_course_info', {
+    uri('/event/course_info', {
       'event_id': event.id.toString(),
     }),
     headers: {
@@ -152,79 +224,9 @@ Future<Result<Course?>> event_course_info(UserSession session, Event event) asyn
 
 Future<Result> event_course_edit(UserSession session, Event event, Course? course) async {
   final response = await client.head(
-    uri('/admin/event_course_edit', {
+    uri('/event/course_edit', {
       'event_id': event.id.toString(),
       'course_id': course?.id.toString(),
-    }),
-    headers: {
-      'Token': session.token,
-    },
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
-}
-
-Future<Result<()>> event_delete(UserSession session, Event event) async {
-  final response = await client.head(
-    uri('/admin/event_delete', {
-      'event_id': event.id.toString(),
-    }),
-    headers: {
-      'Token': session.token,
-    },
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
-}
-
-Future<Result> event_accept(UserSession session, Event event) async {
-  final response = await client.head(
-    uri('/admin/event_accept', {
-      'event_id': event.id.toString(),
-    }),
-    headers: {
-      'Token': session.token,
-    },
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
-}
-
-Future<Result> event_reject(UserSession session, Event event) async {
-  final response = await client.head(
-    uri('/admin/event_reject', {
-      'event_id': event.id.toString(),
-    }),
-    headers: {
-      'Token': session.token,
-    },
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
-}
-
-Future<Result> event_suspend(UserSession session, Event event) async {
-  final response = await client.head(
-    uri('/admin/event_suspend', {
-      'event_id': event.id.toString(),
-    }),
-    headers: {
-      'Token': session.token,
-    },
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
-}
-
-Future<Result<()>> event_withdraw(UserSession session, Event event) async {
-  final response = await client.head(
-    uri('/admin/event_withdraw', {
-      'event_id': event.id.toString(),
     }),
     headers: {
       'Token': session.token,
@@ -238,7 +240,7 @@ Future<Result<()>> event_withdraw(UserSession session, Event event) async {
 Future<Result<List<(User, Item, int, int, int)>>> event_statistic_packlist(
     UserSession session, Event event, int skillID) async {
   final response = await client.get(
-    uri('/admin/event_statistic_packlist', {
+    uri('/event/statistic_packlist', {
       'event_id': event.id.toString(),
       'skill_id': skillID.toString(),
     }),
@@ -268,7 +270,7 @@ Future<Result<List<(User, Item, int, int, int)>>> event_statistic_packlist(
 
 Future<Result<List<Affiliation>>> event_statistic_organisation(UserSession session, Event event, Organisation organisation) async {
   final response = await client.get(
-    uri('/admin/event_statistic_organisation', {
+    uri('/event/statistic_organisation', {
       'event_id': event.id.toString(),
       'organisation_id': organisation.id.toString(),
     }),
@@ -283,22 +285,6 @@ Future<Result<List<Affiliation>>> event_statistic_organisation(UserSession sessi
   Iterable jlist = json.decode(utf8.decode(response.bodyBytes));
   var list = List<Affiliation>.from(jlist.map((model) => Affiliation.fromJson(model)));
   return Success(list);
-}
-
-Future<Result<()>> event_draft(UserSession session, Event event) async {
-  if (event.key.isEmpty) return Failure();
-
-  final response = await client.post(
-    uri('/event/draft'),
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Token': session.token,
-    },
-    body: json.encode(event),
-  );
-
-  if (handleFailedResponse(response)) return Failure();
-  return Success(());
 }
 
 Future<Result<bool>> event_owner_true(UserSession session, int eventID) async {

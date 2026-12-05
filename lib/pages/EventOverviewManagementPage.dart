@@ -80,17 +80,17 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
   }
 
   void _acceptEvent(Event event) async {
-    if (await api.event_accept(widget.session, event) is! Success) return;
+    if (await api.event_acceptance_edit(widget.session, event, Acceptance.accepted) is! Success) return;
     _update();
   }
 
   void _rejectEvent(Event event) async {
-    if (await api.event_reject(widget.session, event) is! Success) return;
+    if (await api.event_acceptance_edit(widget.session, event, Acceptance.rejected) is! Success) return;
     _update();
   }
 
   void _suspendEvent(Event event) async {
-    if (await api.event_suspend(widget.session, event) is! Success) return;
+    if (await api.event_acceptance_edit(widget.session, event, Acceptance.rejected) is! Success) return;
     _update();
   }
 
@@ -121,7 +121,7 @@ class EventOverviewManagementPageState extends State<EventOverviewManagementPage
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: event,
-          onSubmit: (session, event) => api.event_create(session, event, null),
+          onSubmit: (session, event) => api.event_create(session, event),
         ),
       ),
     );

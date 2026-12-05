@@ -230,24 +230,10 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _handleCourse() async {
-    late final Result<List<Course>> resultItems;
-    if (_adminship_read) {
-      resultItems = await api.course_list(widget.session, active: true);
-    } else if (_ownership) {
-      resultItems = await api.course_list();
-    } else if (_moderatorship) {
-      resultItems = await api.course_list();
-    }
+    final Result<List<Course>> resultItems = await api.course_list(widget.session);
     if (resultItems is! Success) return;
 
-    late final Result<Course?> resultValue;
-    if (_adminship_read) {
-      resultValue = await api.event_course_info(widget.session, _event!);
-    } else if (_ownership) {
-      resultValue = await api.event_course_info(widget.session, _event!);
-    } else if (_moderatorship) {
-      resultValue = await api.event_course_info(widget.session, _event!);
-    }
+    final Result<Course?> resultValue = await api.event_course_info(widget.session, _event!);
     if (resultValue is! Success) return;
 
     callEdit(Course? course) => api.event_course_edit(widget.session, _event!, course);
@@ -383,7 +369,7 @@ class EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _handleStatisticOrganisation() async {
-    Result<List<Organisation>> result_organisations = await api.organisation_list();
+    Result<List<Organisation>> result_organisations = await api.organisation_list(widget.session);
     if (result_organisations is! Success) return;
 
     Organisation? organisation;
@@ -447,9 +433,9 @@ class EventDetailPageState extends State<EventDetailPage> {
 
   void _handleAttendancePresence(String role, Valence presence) async {
     if (presence == Valence.yes) {
-      await api.event_attendance_presence_add(widget.session, _event!, role);
+      await api.event_attendance_presence_add(widget.session, _event!, widget.session.user!, role);
     } else {
-      await api.event_attendance_presence_remove(widget.session, _event!, role);
+      await api.event_attendance_presence_remove(widget.session, _event!, widget.session.user!, role);
     }
     _updateAttendancePresence(role);
   }

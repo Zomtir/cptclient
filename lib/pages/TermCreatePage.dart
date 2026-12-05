@@ -50,7 +50,7 @@ class TermCreatePageState extends State<TermCreatePage> {
 
   Future<void> _update() async {
     _ctrlTermUser.callItems = () => api.user_list(widget.session);
-    _ctrlTermClub.callItems = () => api.club_list();
+    _ctrlTermClub.callItems = () => api.club_list(widget.session);
   }
 
   void _submit() async {

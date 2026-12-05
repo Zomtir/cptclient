@@ -41,7 +41,7 @@ class CourseOverviewModerationPageState extends State<CourseOverviewModerationPa
 
   void _update() async {
     Result<List<Skill>> result_skills = await api.skill_list();
-    Result<List<Course>> result_courses = await api.course_responsibility(widget.session, _isActive, _isPublic);
+    Result<List<Course>> result_courses = await api.course_responsibility(widget.session, active: _isActive, public: _isPublic);
 
     if (result_skills is! Success || result_courses is! Success) return;
 

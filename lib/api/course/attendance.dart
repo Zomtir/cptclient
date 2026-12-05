@@ -10,7 +10,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<(Team, bool)>>> course_attendance_sieve_list(UserSession session, int courseID, String role) async {
   final response = await client.get(
-    uri('/admin/course_attendance_sieve_list', {
+    uri('/course/attendance_sieve_list', {
       'course_id': courseID.toString(),
       'role': role,
     }),
@@ -36,7 +36,7 @@ Future<Result> course_attendance_sieve_edit(
   bool access,
 ) async {
   final response = await client.head(
-    uri('/admin/course_attendance_sieve_edit', {
+    uri('/course/attendance_sieve_edit', {
       'course_id': courseID.toString(),
       'team_id': teamID.toString(),
       'role': role,
@@ -54,7 +54,7 @@ Future<Result> course_attendance_sieve_edit(
 
 Future<Result> course_attendance_sieve_remove(UserSession session, int courseID, int teamID, String role) async {
   final response = await client.head(
-    uri('/admin/course_attendance_sieve_remove', {
+    uri('/course/attendance_sieve_remove', {
       'course_id': courseID.toString(),
       'team_id': teamID.toString(),
       'role': role,

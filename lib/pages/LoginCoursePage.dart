@@ -28,7 +28,7 @@ class LoginCoursePageState extends State<LoginCoursePage> {
   }
 
   void _load() async {
-    var result = await api.course_open();
+    var result = await api.course_public();
     if (result is! Success) return;
     setState(() => _cache = result.unwrap());
   }

@@ -19,9 +19,9 @@ class EventCreateBatchPage extends StatefulWidget {
   final UserSession session;
   final Event event;
   final bool isDraft;
-  final Future<bool> Function(UserSession, Event) onSubmit;
-  final Future<bool> Function(UserSession, Event, String)? onPasswordChange;
-  final Future<bool> Function(UserSession, Event)? onDelete;
+  final Future<Result> Function(UserSession, Event) onSubmit;
+  final Future<Result> Function(UserSession, Event, String)? onPasswordChange;
+  final Future<Result> Function(UserSession, Event)? onDelete;
 
   EventCreateBatchPage({
     super.key,

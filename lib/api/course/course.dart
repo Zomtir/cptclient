@@ -12,9 +12,9 @@ import 'package:cptclient/json/user.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
-Future<Result<List<Course>>> course_list(UserSession session, {User? user, bool? active, bool? public}) async {
+Future<Result<List<Course>>> course_all(UserSession session, {User? user, bool? active, bool? public}) async {
   final response = await client.get(
-    uri('/admin/course_list', {
+    uri('/course/all', {
       if (user != null) 'mod_id': user.id.toString(),
       if (active != null) 'active': active.toString(),
       if (public != null) 'public': public.toString(),
@@ -31,9 +31,38 @@ Future<Result<List<Course>>> course_list(UserSession session, {User? user, bool?
   return Success(list);
 }
 
+Future<Result<List<Course>>> course_list(UserSession session) async {
+  final response = await client.get(
+    uri('/course/list', {
+    }),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Course>.from(it.map((model) => Course.fromJson(model)));
+  return Success(list);
+}
+
+Future<Result<List<Course>>> course_public() async {
+  final response = await client.get(
+    uri('/course/public', {
+    }),
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Course>.from(it.map((model) => Course.fromJson(model)));
+  return Success(list);
+}
+
 Future<Result> course_create(UserSession session, Course course) async {
   final response = await client.post(
-    uri('/admin/course_create'),
+    uri('/course/create'),
     headers: {
       'Token': session.token,
       'Content-Type': 'application/json; charset=utf-8',
@@ -48,7 +77,7 @@ Future<Result> course_create(UserSession session, Course course) async {
 
 Future<Result> course_edit(UserSession session, Course course) async {
   final response = await client.post(
-    uri('/admin/course_edit', {
+    uri('/course/edit', {
       'course_id': course.id.toString(),
     }),
     headers: {
@@ -65,7 +94,7 @@ Future<Result> course_edit(UserSession session, Course course) async {
 
 Future<Result> course_delete(UserSession session, Course course) async {
   final response = await client.head(
-    uri('/admin/course_delete', {'course_id': course.id.toString()}),
+    uri('/course/delete', {'course_id': course.id.toString()}),
     headers: {
       'Token': session.token,
     },
@@ -78,7 +107,7 @@ Future<Result> course_delete(UserSession session, Course course) async {
 
 Future<Result<List<Requirement>>> course_requirement_list(UserSession session, Course course) async {
   final response = await client.get(
-    uri('/admin/course_requirement_list', {
+    uri('/course/requirement_list', {
       'course_id': course.id.toString(),
     }),
     headers: {
@@ -95,7 +124,7 @@ Future<Result<List<Requirement>>> course_requirement_list(UserSession session, C
 
 Future<Result> course_requirement_add(UserSession session, Requirement requirement) async {
   final response = await client.head(
-    uri('/admin/course_requirement_add', {
+    uri('/course/requirement_add', {
       'course_id': requirement.course!.id.toString(),
       'skill_id': requirement.skill!.id.toString(),
       'rank': requirement.rank.toString(),
@@ -111,7 +140,7 @@ Future<Result> course_requirement_add(UserSession session, Requirement requireme
 
 Future<Result> course_requirement_remove(UserSession session, Requirement requirement) async {
   final response = await client.head(
-    uri('/admin/course_requirement_remove', {
+    uri('/course/requirement_remove', {
       'requirement_id': requirement.id.toString(),
     }),
     headers: {
@@ -125,7 +154,7 @@ Future<Result> course_requirement_remove(UserSession session, Requirement requir
 
 Future<Result<int?>> course_club_info(UserSession session, Course course) async {
   final response = await client.get(
-    uri('/admin/course_club_info', {
+    uri('/course/club_info', {
       'course_id': course.id.toString(),
     }),
     headers: {
@@ -142,7 +171,7 @@ Future<Result<int?>> course_club_info(UserSession session, Course course) async 
 
 Future<Result> course_club_edit(UserSession session, Course course, Club? club) async {
   final response = await client.head(
-    uri('/admin/course_club_edit', {
+    uri('/course/club_edit', {
       'course_id': course.id.toString(),
       'club_id': club?.id.toString(),
     }),
@@ -157,7 +186,7 @@ Future<Result> course_club_edit(UserSession session, Course course, Club? club) 
 
 Future<Result<List<(Event, int, int, int, int)>>> course_statistic_class(UserSession session, int courseID) async {
   final response = await client.get(
-    uri('/admin/course_statistic_class', {
+    uri('/course/statistic_class', {
       'course_id': courseID.toString(),
     }),
     headers: {
@@ -185,7 +214,7 @@ Future<Result<List<(Event, int, int, int, int)>>> course_statistic_class(UserSes
 
 Future<Result<List<(User, int)>>> course_statistic_attendance(UserSession session, int courseID, String role) async {
   final response = await client.get(
-    uri('/admin/course_statistic_attendance', {
+    uri('/course/statistic_attendance', {
       'course_id': courseID.toString(),
       'role': role,
     }),
@@ -209,7 +238,7 @@ Future<Result<List<Event>>> course_statistic_attendance1(
   String role,
 ) async {
   final response = await client.get(
-    uri('/admin/course_statistic_attendance1', {
+    uri('/course/statistic_attendance1', {
       'course_id': courseID.toString(),
       'user_id': userID.toString(),
       'role': role,

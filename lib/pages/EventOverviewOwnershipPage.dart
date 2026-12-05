@@ -1,4 +1,3 @@
-import 'package:cptclient/api/event/event.dart' as api;
 import 'package:cptclient/api/event/imports.dart' as api;
 import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/api/user/user.dart' as api;
@@ -62,11 +61,11 @@ class EventOverviewOwnershipPageState extends State<EventOverviewOwnershipPage> 
   Future<void> _update() async {
     var result = await api.event_list(
         widget.session,
-        _ctrlDateBegin.getDate(),
-        _ctrlDateEnd.getDate(),
-        _ctrlLocation.value,
-        _ctrlOccurrence.value,
-        _ctrlAcceptance.value
+        begin: _ctrlDateBegin.getDate(),
+        end: _ctrlDateEnd.getDate(),
+        location: _ctrlLocation.value,
+        occurrence: _ctrlOccurrence.value,
+        acceptance: _ctrlAcceptance.value
     );
     if (result is! Success) return;
 

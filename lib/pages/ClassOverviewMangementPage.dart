@@ -51,15 +51,11 @@ class ClassOverviewManagementPageState extends State<ClassOverviewManagementPage
         builder: (context) => EventCreatePage(
           session: widget.session,
           event: Event.fromCourse(widget.course),
-          onSubmit: (UserSession session, Event event) async {
-            var result = await api.event_create(session, event, widget.course.id);
-            if (result is Failure) return Failure();
-            _update();
-            return Success(());
-          },
+          onSubmit: (UserSession session, Event event) => api.event_create(session, event, courseID: widget.course.id),
         ),
       ),
     );
+    _update();
   }
 
   Future<void> _createClassBatch() async {
@@ -70,12 +66,7 @@ class ClassOverviewManagementPageState extends State<ClassOverviewManagementPage
           session: widget.session,
           event: Event.fromCourse(widget.course),
           isDraft: true,
-          onSubmit: (UserSession session, Event event) async {
-            var result = await api.event_create(session, event, widget.course.id);
-            if (result is! Success) return false;
-            _update();
-            return true;
-          },
+          onSubmit: (UserSession session, Event event) => api.event_create(session, event, courseID: widget.course.id),
         ),
       ),
     );

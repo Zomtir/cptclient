@@ -44,7 +44,7 @@ class TeamRightPageState extends State<TeamRightPage> {
   void _handleSubmit() async {
     _gatherRight();
 
-    var result = await server.team_right_edit(widget.session, widget.team);
+    var result = await api.team_right_edit(widget.session, widget.team);
     if (result is! Success) return;
 
     Navigator.pop(context);

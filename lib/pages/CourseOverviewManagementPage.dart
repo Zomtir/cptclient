@@ -50,7 +50,7 @@ class CourseOverviewManagementPageState extends State<CourseOverviewManagementPa
     _ctrlSkill.callItems = () => api.skill_list();
     _ctrlModerator.callItems = () => api.user_list(widget.session);
 
-    Result<List<Course>> result = await api.course_list(
+    Result<List<Course>> result = await api.course_all(
       widget.session,
       user: _ctrlModerator.value,
       active: _ctrlActive?.toBool(),

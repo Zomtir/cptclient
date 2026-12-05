@@ -27,7 +27,7 @@ class PossessionPersonalPageState extends State<PossessionPersonalPage> {
   }
 
   Future<void> _update() async {
-    Result<List<Possession>> result = await api.possession_list(widget.session, null, null);
+    Result<List<Possession>> result = await api.possession_list(widget.session, null, null, null, null);
     if (result is! Success) return;
 
     setState(() {

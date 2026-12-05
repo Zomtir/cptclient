@@ -11,7 +11,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<User>>> course_moderator_list(UserSession session, int courseID) async {
   final response = await client.get(
-    uri('/admin/course_moderator_list', {'course_id': courseID.toString()}),
+    uri('/course/moderator_list', {'course_id': courseID.toString()}),
     headers: {
       'Token': session.token,
       'Accept': 'application/json; charset=utf-8',
@@ -27,7 +27,7 @@ Future<Result<List<User>>> course_moderator_list(UserSession session, int course
 
 Future<Result> course_moderator_add(UserSession session, int courseID, int userID) async {
   final response = await client.head(
-    uri('/admin/course_moderator_add', {
+    uri('/course/moderator_add', {
       'course_id': courseID.toString(),
       'user_id': userID.toString(),
     }),
@@ -43,7 +43,7 @@ Future<Result> course_moderator_add(UserSession session, int courseID, int userI
 
 Future<Result> course_moderator_remove(UserSession session, int courseID, int userID) async {
   final response = await client.head(
-    uri('/admin/course_moderator_remove', {
+    uri('/course/moderator_remove', {
       'course_id': courseID.toString(),
       'user_id': userID.toString(),
     }),
@@ -57,10 +57,27 @@ Future<Result> course_moderator_remove(UserSession session, int courseID, int us
   return Success(());
 }
 
-
 Future<Result<List<Course>>> course_availability(UserSession session) async {
   final response = await client.get(
-    uri('/regular/course_availability'),
+    uri('/course/availability'),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Course>.from(it.map((model) => Course.fromJson(model)));
+  return Success(list);
+}
+
+Future<Result<List<Course>>> course_responsibility(UserSession session, {bool? active, bool? public}) async {
+  final response = await client.get(
+    uri('/course/responsibility', {
+      'active': active.toString(),
+      'public': public.toString(),
+    }),
     headers: {
       'Token': session.token,
     },
