@@ -16,7 +16,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<Stock>>> stock_list(UserSession session, Club? club, Item? item) async {
   final response = await client.get(
-    uri('/admin/stock_list', {
+    uri('/stock/list', {
       'club_id': club?.id.toString(),
       'item_id': item?.id.toString(),
     }),
@@ -34,7 +34,7 @@ Future<Result<List<Stock>>> stock_list(UserSession session, Club? club, Item? it
 
 Future<Result> stock_create(UserSession session, Stock stock) async {
   final response = await client.post(
-    uri('/admin/stock_create'),
+    uri('/stock/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -48,7 +48,7 @@ Future<Result> stock_create(UserSession session, Stock stock) async {
 
 Future<Result> stock_edit(UserSession session, Stock stock) async {
   final response = await client.post(
-    uri('/admin/stock_edit', {
+    uri('/stock/edit', {
       'stock_id': stock.id.toString(),
     }),
     headers: {
@@ -64,7 +64,7 @@ Future<Result> stock_edit(UserSession session, Stock stock) async {
 
 Future<Result> stock_delete(UserSession session, Stock stock) async {
   final response = await client.head(
-    uri('/admin/stock_delete', {
+    uri('/stock/delete', {
       'stock_id': stock.id.toString(),
     }),
     headers: {
@@ -78,7 +78,7 @@ Future<Result> stock_delete(UserSession session, Stock stock) async {
 
 Future<Result<List<Possession>>> possession_list(UserSession session, User? user, Item? item, bool? owned, Club? club) async {
   final response = await client.get(
-    uri('/admin/possession_list', {
+    uri('/possession/list', {
       'user_id': user?.id.toString(),
       'item_id': item?.id.toString(),
       'owned': owned?.toString(),
@@ -98,7 +98,7 @@ Future<Result<List<Possession>>> possession_list(UserSession session, User? user
 
 Future<Result> possession_create(UserSession session, User user, Item item) async {
   final response = await client.head(
-    uri('/admin/possession_create', {
+    uri('/possession/create', {
       'user_id': user.id.toString(),
       'item_id': item.id.toString(),
     }),
@@ -113,7 +113,7 @@ Future<Result> possession_create(UserSession session, User user, Item item) asyn
 
 Future<Result> possession_delete(UserSession session, Possession possession) async {
   final response = await client.head(
-    uri('/admin/possession_delete', {
+    uri('/possession/delete', {
       'possession_id': possession.id.toString(),
     }),
     headers: {
@@ -127,10 +127,10 @@ Future<Result> possession_delete(UserSession session, Possession possession) asy
 
 Future<Result<List<Equipment>>> equipment_list(UserSession session, User? user, Skill? skill, Item? item) async {
   final response = await client.get(
-    uri('/admin/user_equipment_list', {
-      'user_id': user?.id.toString(),
-      'skill_id': skill?.id.toString(),
-      'item_id': item?.id.toString(),
+    uri('/user/equipment_list', {
+      if (user != null) 'user_id': user.id.toString(),
+      if (skill != null) 'skill_id': skill.id.toString(),
+      if (item != null) 'item_id': item.id.toString(),
     }),
     headers: {
       'Token': session.token,
@@ -146,7 +146,7 @@ Future<Result<List<Equipment>>> equipment_list(UserSession session, User? user, 
 
 Future<Result<Equipment>> equipment_info(UserSession session, int equipment_id) async {
   final response = await client.get(
-    uri('/admin/user_equipment_info', {
+    uri('/user/equipment_info', {
       'equipment_id': equipment_id.toString(),
     }),
     headers: {
@@ -163,7 +163,7 @@ Future<Result<Equipment>> equipment_info(UserSession session, int equipment_id) 
 
 Future<Result> equipment_create(UserSession session, User user, Skill skill, Item item, int count) async {
   final response = await client.head(
-    uri('/admin/user_equipment_create', {
+    uri('/user/equipment_create', {
       'user_id': user.id.toString(),
       'skill_id': skill.id.toString(),
       'item_id': item.id.toString(),
@@ -180,7 +180,7 @@ Future<Result> equipment_create(UserSession session, User user, Skill skill, Ite
 
 Future<Result> equipment_edit(UserSession session, int equipment_id, int count) async {
   final response = await client.head(
-    uri('/admin/user_equipment_edit', {
+    uri('/user/equipment_edit', {
       'equipment_id': equipment_id.toString(),
       'count': count.toString(),
     }),
@@ -195,7 +195,7 @@ Future<Result> equipment_edit(UserSession session, int equipment_id, int count) 
 
 Future<Result> equipment_delete(UserSession session, Equipment equipment) async {
   final response = await client.head(
-    uri('/admin/user_equipment_delete', {
+    uri('/user/equipment_delete', {
       'equipment_id': equipment.id.toString(),
     }),
     headers: {

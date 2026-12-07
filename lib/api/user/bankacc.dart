@@ -7,7 +7,7 @@ import 'package:cptclient/json/user.dart';
 
 Future<bool> user_bank_account_create(UserSession session, User user, BankAccount bankacc) async {
   final response = await client.post(
-    uri('/admin/user_bank_account_create', {
+    uri('/user/bank_account_create', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -23,7 +23,7 @@ Future<bool> user_bank_account_create(UserSession session, User user, BankAccoun
 
 Future<bool> user_bank_account_edit(UserSession session, User user, BankAccount bankacc) async {
   final response = await client.post(
-    uri('/admin/user_bank_account_edit', {
+    uri('/user/bank_account_edit', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -39,7 +39,7 @@ Future<bool> user_bank_account_edit(UserSession session, User user, BankAccount 
 
 Future<bool> user_bank_account_delete(UserSession session, User user) async {
   final response = await client.head(
-    uri('/admin/user_bank_account_delete', {
+    uri('/user/bank_account_delete', {
       'user_id': user.id.toString(),
     }),
     headers: {

@@ -9,9 +9,25 @@ import 'package:cptclient/json/user.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
+Future<Result<List<Team>>> team_all(UserSession session) async {
+  final response = await client.get(
+    uri('/team/all'),
+    headers: {
+      'Token': session.token,
+      'Accept': 'application/json; charset=utf-8',
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Team>.from(it.map((model) => Team.fromJson(model)));
+  return Success(list);
+}
+
 Future<Result<List<Team>>> team_list(UserSession session) async {
   final response = await client.get(
-    uri('/admin/team_list'),
+    uri('/team/list'),
     headers: {
       'Token': session.token,
       'Accept': 'application/json; charset=utf-8',
@@ -27,7 +43,7 @@ Future<Result<List<Team>>> team_list(UserSession session) async {
 
 Future<Result<Team>> team_info(UserSession session, int teamID) async {
   final response = await client.get(
-    uri('/admin/team_info', {
+    uri('/team/info', {
       'team_id': teamID.toString(),
     }),
     headers: {
@@ -44,7 +60,7 @@ Future<Result<Team>> team_info(UserSession session, int teamID) async {
 
 Future<Result<int>> team_create(UserSession session, Team team) async {
   final response = await client.post(
-    uri('/admin/team_create'),
+    uri('/team/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -62,7 +78,7 @@ Future<Result<int>> team_create(UserSession session, Team team) async {
 
 Future<Result> team_edit(UserSession session, Team team) async {
   final response = await client.post(
-    uri('/admin/team_edit', {
+    uri('/team/edit', {
       'team_id': team.id.toString(),
     }),
     headers: {
@@ -79,7 +95,7 @@ Future<Result> team_edit(UserSession session, Team team) async {
 
 Future<Result> team_right_edit(UserSession session, Team team) async {
   final response = await client.post(
-    uri('/admin/team_right_edit', {
+    uri('/team_right/edit', {
       'team_id': team.id.toString(),
     }),
     headers: {
@@ -95,7 +111,7 @@ Future<Result> team_right_edit(UserSession session, Team team) async {
 
 Future<Result> team_delete(UserSession session, Team team) async {
   final response = await client.head(
-    uri('/admin/team_delete', {
+    uri('/team/delete', {
       'team_id': team.id.toString(),
     }),
     headers: {
@@ -109,7 +125,7 @@ Future<Result> team_delete(UserSession session, Team team) async {
 
 Future<Result<List<User>>> team_member_list(UserSession session, int teamID) async {
   final response = await client.get(
-    uri('/admin/team_member_list', {'team_id': teamID.toString()}),
+    uri('/team_member_list', {'team/id': teamID.toString()}),
     headers: {
       'Token': session.token,
       'Accept': 'application/json; charset=utf-8',
@@ -125,7 +141,7 @@ Future<Result<List<User>>> team_member_list(UserSession session, int teamID) asy
 
 Future<Result> team_member_add(UserSession session, int teamID, int userID) async {
   final response = await client.head(
-    uri('/admin/team_member_add', {
+    uri('/team_member/add', {
       'team_id': teamID.toString(),
       'user_id' : userID.toString(),
     }),
@@ -140,7 +156,7 @@ Future<Result> team_member_add(UserSession session, int teamID, int userID) asyn
 
 Future<Result> team_member_remove(UserSession session, int teamID, int userID) async {
   final response = await client.head(
-    uri('/admin/team_member_remove', {
+    uri('/team_member/remove', {
       'team_id': teamID.toString(),
       'user_id' : userID.toString(),
     }),

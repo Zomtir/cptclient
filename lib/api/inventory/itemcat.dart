@@ -10,7 +10,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<ItemCategory>>> itemcat_list(UserSession session) async {
   final response = await client.get(
-    uri('/admin/itemcat_list'),
+    uri('/itemcat/list'),
     headers: {
       'Token': session.token,
     },
@@ -26,7 +26,7 @@ Future<Result<List<ItemCategory>>> itemcat_list(UserSession session) async {
 
 Future<Result> itemcat_create(UserSession session, ItemCategory category) async {
   final response = await client.post(
-    uri('/admin/itemcat_create'),
+    uri('/itemcat/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -41,7 +41,7 @@ Future<Result> itemcat_create(UserSession session, ItemCategory category) async 
 
 Future<Result> itemcat_edit(UserSession session, ItemCategory category) async {
   final response = await client.post(
-    uri('/admin/itemcat_edit', {
+    uri('/itemcat/edit', {
       'category_id': category.id.toString(),
     }),
     headers: {
@@ -58,7 +58,7 @@ Future<Result> itemcat_edit(UserSession session, ItemCategory category) async {
 
 Future<Result> itemcat_delete(UserSession session, ItemCategory category) async {
   final response = await client.head(
-    uri('/admin/itemcat_delete', {
+    uri('/itemcat/delete', {
       'category_id': category.id.toString(),
     }),
     headers: {

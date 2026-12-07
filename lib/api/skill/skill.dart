@@ -11,6 +11,9 @@ import 'package:cptclient/utils/result.dart';
 Future<Result<List<Skill>>> skill_all(UserSession session) async {
   final response = await client.get(
     uri('/skill/all'),
+    headers: {
+      'Token': session.token,
+    },
   );
 
   if (handleFailedResponse(response)) return Failure();
@@ -34,7 +37,7 @@ Future<Result<List<Skill>>> skill_list() async {
 
 Future<Result> skill_create(UserSession session, Skill skill) async {
   final response = await client.post(
-    uri('/admin/skill_create'),
+    uri('/skill/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -48,8 +51,7 @@ Future<Result> skill_create(UserSession session, Skill skill) async {
 
 Future<Result> skill_edit(UserSession session, Skill skill) async {
   final response = await client.post(
-    uri('/admin/skill_edit', {
-      'skill_id': skill.id.toString(),
+    uri('/skill/${skill.id}/edit', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -64,7 +66,7 @@ Future<Result> skill_edit(UserSession session, Skill skill) async {
 
 Future<Result> skill_delete(UserSession session, Skill skill) async {
   final response = await client.head(
-    uri('/admin/skill_delete', {
+    uri('/skill/delete', {
       'skill_id': skill.id.toString(),
     }),
     headers: {

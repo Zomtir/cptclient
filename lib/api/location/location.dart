@@ -67,7 +67,7 @@ Future<Result> location_edit(UserSession session, Location location) async {
 
 Future<Result> location_delete(UserSession session, Location location) async {
   final response = await client.head(
-    uri('/admin/location_delete', {
+    uri('/location/delete', {
       'location_id': location.id.toString(),
     }),
     headers: {

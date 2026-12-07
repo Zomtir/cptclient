@@ -31,7 +31,7 @@ Future<Result<List<Club>>> club_all(UserSession session) async {
 
 Future<Result<List<Club>>> club_list(UserSession session) async {
   final response = await client.get(
-    uri('/admin/club_list'),
+    uri('/club/list'),
     headers: {
       'Token': session.token,
     },
@@ -61,7 +61,7 @@ Future<Result<List<Club>>> club_public(UserSession session) async {
 
 Future<Result<Club>> club_info(UserSession session, int clubID) async {
   final response = await client.get(
-    uri('/admin/club_info', {
+    uri('/club/info', {
       'club_id': clubID.toString(),
     }),
     headers: {
@@ -77,7 +77,7 @@ Future<Result<Club>> club_info(UserSession session, int clubID) async {
 
 Future<Result> club_create(UserSession session, Club club) async {
   final response = await client.post(
-    uri('/admin/club_create'),
+    uri('/club/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -91,7 +91,7 @@ Future<Result> club_create(UserSession session, Club club) async {
 
 Future<Result> club_edit(UserSession session, Club club) async {
   final response = await client.post(
-    uri('/admin/club_edit', {
+    uri('/club/edit', {
       'club_id': club.id.toString(),
     }),
     headers: {
@@ -107,7 +107,7 @@ Future<Result> club_edit(UserSession session, Club club) async {
 
 Future<Result> club_delete(UserSession session, int clubID) async {
   final response = await client.head(
-    uri('/admin/club_delete', {
+    uri('/club/delete', {
       'club_id': clubID.toString(),
     }),
     headers: {
@@ -119,9 +119,24 @@ Future<Result> club_delete(UserSession session, int clubID) async {
   return Success(());
 }
 
+Future<Result<List<int>>> club_banner(int clubID) async {
+  final response = await client.get(
+    uri('/club/banner', {
+      'club_id': clubID.toString(),
+    }),
+    headers: {
+      'Accept': 'image/png;',
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  return Success(response.bodyBytes);
+}
+
 Future<Result<List<(User, int)>>> club_statistic_members(UserSession session, Club club, DateTime point_in_time) async {
   final response = await client.get(
-    uri('/admin/club_statistic_members', {
+    uri('/club/statistic_members', {
       'club_id': club.id.toString(),
       'point_in_time': formatWebDate(point_in_time.toUtc()),
     }),
@@ -144,7 +159,7 @@ Future<Result<List<User>>> club_statistic_team(
   Team team,
 ) async {
   final response = await client.get(
-    uri('/admin/club_statistic_team', {
+    uri('/club/statistic_team', {
       'club_id': club.id.toString(),
       'point_in_time': formatWebDate(point_in_time.toUtc()),
       'team_id': team.id.toString(),
@@ -168,7 +183,7 @@ Future<Result<List<Affiliation>>> club_statistic_organisation(
   DateTime point_in_time,
 ) async {
   final response = await client.get(
-    uri('/admin/club_statistic_organisation', {
+    uri('/club/statistic_organisation', {
       'club_id': club.id.toString(),
       'organisation_id': organisation.id.toString(),
       'point_in_time': formatWebDate(point_in_time.toUtc()),
@@ -194,7 +209,7 @@ Future<Result<List<Event>>> club_statistic_attendance(
   String role,
 ) async {
   final response = await client.get(
-    uri('/admin/club_statistic_attendance', {
+    uri('/club/statistic_attendance', {
       'club_id': clubID.toString(),
       'user_id': userID.toString(),
       'role': role,

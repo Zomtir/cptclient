@@ -10,7 +10,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result> term_discipline_create(UserSession session, int termID, TermDiscipline termDiscipline) async {
   final response = await client.post(
-    uri('/admin/term_discipline_create', {
+    uri('/term/discipline_create', {
       'term_id': termID.toString(),
     }),
     headers: {
@@ -26,7 +26,7 @@ Future<Result> term_discipline_create(UserSession session, int termID, TermDisci
 
 Future<Result> term_discipline_edit(UserSession session, TermDiscipline termDiscipline) async {
   final response = await client.post(
-    uri('/admin/term_discipline_edit', {
+    uri('/term/discipline_edit', {
       'term_discipline_id': termDiscipline.id.toString(),
     }),
     headers: {
@@ -42,7 +42,7 @@ Future<Result> term_discipline_edit(UserSession session, TermDiscipline termDisc
 
 Future<Result> term_discipline_delete(UserSession session, int termDisciplineID) async {
   final response = await client.head(
-    uri('/admin/term_discipline_delete', {
+    uri('/term/discipline_delete', {
       'term_discipline_id': termDisciplineID.toString(),
     }),
     headers: {

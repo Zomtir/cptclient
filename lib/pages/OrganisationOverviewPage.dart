@@ -30,7 +30,7 @@ class OrganisationOverviewPageState extends State<OrganisationOverviewPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<List<Organisation>> result_organisations = await api.organisation_list(widget.session);
+    Result<List<Organisation>> result_organisations = await api.organisation_all(widget.session);
     if (result_organisations is! Success) return;
     if (!mounted) return;
     setState(() {

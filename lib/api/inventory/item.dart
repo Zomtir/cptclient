@@ -13,7 +13,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<Item>>> item_list(UserSession session) async {
   final response = await client.get(
-    uri('/admin/item_list'),
+    uri('/item/list'),
     headers: {
       'Token': session.token,
     },
@@ -28,7 +28,7 @@ Future<Result<List<Item>>> item_list(UserSession session) async {
 
 Future<Result<Item>> item_info(UserSession session, int itemID) async {
   final response = await client.get(
-    uri('/admin/item_info', {
+    uri('/item/info', {
       'item_id': itemID.toString(),
     }),
     headers: {
@@ -45,7 +45,7 @@ Future<Result<Item>> item_info(UserSession session, int itemID) async {
 
 Future<Result> item_create(UserSession session, Item item) async {
   final response = await client.post(
-    uri('/admin/item_create'),
+    uri('/item/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -59,7 +59,7 @@ Future<Result> item_create(UserSession session, Item item) async {
 
 Future<Result> item_edit(UserSession session, int itemID, Item item) async {
   final response = await client.post(
-    uri('/admin/item_edit', {
+    uri('/item/edit', {
       'item_id': itemID.toString(),
     }),
     headers: {
@@ -75,7 +75,7 @@ Future<Result> item_edit(UserSession session, int itemID, Item item) async {
 
 Future<Result> item_delete(UserSession session, int itemID) async {
   final response = await client.head(
-    uri('/admin/item_delete', {
+    uri('/item/delete', {
       'item_id': itemID.toString(),
     }),
     headers: {
@@ -89,7 +89,7 @@ Future<Result> item_delete(UserSession session, int itemID) async {
 
 Future<Result> item_loan(UserSession session, Stock stock, User user) async {
   final response = await client.head(
-    uri('/admin/item_loan', {
+    uri('/item/loan', {
       'stock_id': stock.id.toString(),
       'user_id': user.id.toString(),
     }),
@@ -104,7 +104,7 @@ Future<Result> item_loan(UserSession session, Stock stock, User user) async {
 
 Future<Result> item_return(UserSession session, Possession possession) async {
   final response = await client.head(
-    uri('/admin/item_return', {
+    uri('/item/return', {
       'possession_id': possession.id.toString(),
     }),
     headers: {
@@ -118,7 +118,7 @@ Future<Result> item_return(UserSession session, Possession possession) async {
 
 Future<Result> item_handout(UserSession session, Possession possession) async {
   final response = await client.head(
-    uri('/admin/item_handout', {
+    uri('/item/handout', {
       'possession_id': possession.id.toString(),
     }),
     headers: {
@@ -132,7 +132,7 @@ Future<Result> item_handout(UserSession session, Possession possession) async {
 
 Future<Result> item_restock(UserSession session, Possession possession, Stock stock) async {
   final response = await client.head(
-    uri('/admin/item_restock', {
+    uri('/item/restock', {
       'possession_id': possession.id.toString(),
       'stock_id': stock.id.toString(),
     }),

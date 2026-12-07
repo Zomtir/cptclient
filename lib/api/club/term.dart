@@ -11,7 +11,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<Term>>> term_list(UserSession session, Club? club) async {
   final response = await client.get(
-    uri('/admin/term_list', {
+    uri('/term/list', {
       'club_id': club?.id.toString(),
     }),
     headers: {
@@ -29,7 +29,7 @@ Future<Result<List<Term>>> term_list(UserSession session, Club? club) async {
 
 Future<Result<Term>> term_info(UserSession session, int termID) async {
   final response = await client.get(
-    uri('/admin/term_info', {
+    uri('/term/info', {
       'term_id': termID.toString(),
     }),
     headers: {
@@ -46,7 +46,7 @@ Future<Result<Term>> term_info(UserSession session, int termID) async {
 
 Future<Result> term_create(UserSession session, Term term) async {
   final response = await client.post(
-    uri('/admin/term_create'),
+    uri('/term/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -60,7 +60,7 @@ Future<Result> term_create(UserSession session, Term term) async {
 
 Future<Result> term_edit(UserSession session, Term term) async {
   final response = await client.post(
-    uri('/admin/term_edit', {
+    uri('/term/edit', {
       'term_id': term.id.toString(),
     }),
     headers: {
@@ -76,7 +76,7 @@ Future<Result> term_edit(UserSession session, Term term) async {
 
 Future<Result> term_delete(UserSession session, int termID) async {
   final response = await client.head(
-    uri('/admin/term_delete', {
+    uri('/term/delete', {
       'term_id': termID.toString(),
     }),
     headers: {

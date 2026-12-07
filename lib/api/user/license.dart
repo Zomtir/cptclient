@@ -7,7 +7,7 @@ import 'package:cptclient/json/user.dart';
 
 Future<bool> user_license_main_create(UserSession session, User user, License license) async {
   final response = await client.post(
-    uri('/admin/user_license_main_create', {
+    uri('/user/license/main/create', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -23,7 +23,7 @@ Future<bool> user_license_main_create(UserSession session, User user, License li
 
 Future<bool> user_license_main_edit(UserSession session, User user, License license) async {
   final response = await client.post(
-    uri('/admin/user_license_main_edit', {
+    uri('/user/license/main/edit', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -39,7 +39,7 @@ Future<bool> user_license_main_edit(UserSession session, User user, License lice
 
 Future<bool> user_license_main_delete(UserSession session, User user) async {
   final response = await client.head(
-    uri('/admin/user_license_main_delete', {
+    uri('/user/license/main/delete', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -53,7 +53,7 @@ Future<bool> user_license_main_delete(UserSession session, User user) async {
 
 Future<bool> user_license_extra_create(UserSession session, User user, License license) async {
   final response = await client.post(
-    uri('/admin/user_license_extra_create', {
+    uri('/user/license/extra/create', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -69,7 +69,7 @@ Future<bool> user_license_extra_create(UserSession session, User user, License l
 
 Future<bool> user_license_extra_edit(UserSession session, User user, License license) async {
   final response = await client.post(
-    uri('/admin/user_license_extra_edit', {
+    uri('/user/license/extra/edit', {
       'user_id': user.id.toString(),
     }),
     headers: {
@@ -85,7 +85,7 @@ Future<bool> user_license_extra_edit(UserSession session, User user, License lic
 
 Future<bool> user_license_extra_delete(UserSession session, User user) async {
   final response = await client.head(
-    uri('/admin/user_license_extra_delete', {
+    uri('/user/license/extra/delete', {
       'user_id': user.id.toString(),
     }),
     headers: {

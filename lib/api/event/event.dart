@@ -19,25 +19,27 @@ import 'package:cptclient/utils/format.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
-Future<Result<List<Event>>> event_list(UserSession session,
-    {DateTime? begin,
-    DateTime? end,
-    Location? location,
-    Occurrence? occurrence,
-    Acceptance? acceptance,
-    bool? courseTrue,
-    int? courseID,
-    int? ownerID}) async {
+Future<Result<List<Event>>> event_list(
+  UserSession session, {
+  DateTime? begin,
+  DateTime? end,
+  Location? location,
+  Occurrence? occurrence,
+  Acceptance? acceptance,
+  bool? courseTrue,
+  int? courseID,
+  int? ownerID,
+}) async {
   final response = await client.get(
     uri('/event/list', {
       'begin': formatWebDateTime(begin?.toUtc()),
       'end': formatWebDateTime(end?.toUtc()),
-      'location_id': location?.id.toString(),
-      'occurrence': occurrence?.name,
-      'acceptance': acceptance?.name,
-      'course_true': courseTrue?.toString(),
-      'course_id': courseID?.toString(),
-      'owner_id': ownerID?.toString(),
+      if (location != null) 'location_id': location.id.toString(),
+      if (occurrence != null) 'occurrence': occurrence.name,
+      if (acceptance != null) 'acceptance': acceptance.name,
+      if (courseTrue != null) 'course_true': courseTrue.toString(),
+      if (courseID != null)'course_id': courseID.toString(),
+      if (ownerID != null) 'owner_id': ownerID.toString(),
     }),
     headers: {
       'Token': session.token,
@@ -135,8 +137,7 @@ Future<Result> event_edit(UserSession session, Event event) async {
 
 Future<Result<()>> event_delete(UserSession session, Event event) async {
   final response = await client.delete(
-    uri('/event/${event.id}/delete', {
-    }),
+    uri('/event/${event.id}/delete', {}),
     headers: {
       'Token': session.token,
     },
@@ -148,8 +149,7 @@ Future<Result<()>> event_delete(UserSession session, Event event) async {
 
 Future<Result<()>> event_submit(UserSession session, Event event) async {
   final response = await client.head(
-    uri('/event/${event.id}/acceptance/submit', {
-    }),
+    uri('/event/${event.id}/acceptance/submit', {}),
     headers: {
       'Token': session.token,
     },
@@ -161,8 +161,7 @@ Future<Result<()>> event_submit(UserSession session, Event event) async {
 
 Future<Result<()>> event_withdraw(UserSession session, Event event) async {
   final response = await client.head(
-    uri('/event/${event.id}/acceptance/withdraw', {
-    }),
+    uri('/event/${event.id}/acceptance/withdraw', {}),
     headers: {
       'Token': session.token,
     },
@@ -238,7 +237,10 @@ Future<Result> event_course_edit(UserSession session, Event event, Course? cours
 }
 
 Future<Result<List<(User, Item, int, int, int)>>> event_statistic_packlist(
-    UserSession session, Event event, int skillID) async {
+  UserSession session,
+  Event event,
+  int skillID,
+) async {
   final response = await client.get(
     uri('/event/statistic_packlist', {
       'event_id': event.id.toString(),
@@ -268,7 +270,11 @@ Future<Result<List<(User, Item, int, int, int)>>> event_statistic_packlist(
   return Success(list);
 }
 
-Future<Result<List<Affiliation>>> event_statistic_organisation(UserSession session, Event event, Organisation organisation) async {
+Future<Result<List<Affiliation>>> event_statistic_organisation(
+  UserSession session,
+  Event event,
+  Organisation organisation,
+) async {
   final response = await client.get(
     uri('/event/statistic_organisation', {
       'event_id': event.id.toString(),
@@ -372,11 +378,11 @@ Future<Result<Confirmation?>> event_attendance_registration_info(UserSession ses
 }
 
 Future<bool> event_attendance_registration_edit(
-    UserSession session,
-    int eventID,
-    String role,
-    Confirmation? confirmation,
-    ) async {
+  UserSession session,
+  int eventID,
+  String role,
+  Confirmation? confirmation,
+) async {
   final response = await client.head(
     uri('/regular/event_attendance_registration_edit', {
       'event_id': eventID.toString(),

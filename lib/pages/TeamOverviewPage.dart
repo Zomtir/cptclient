@@ -30,7 +30,7 @@ class TeamOverviewPageState extends State<TeamOverviewPage> {
 
   Future<void> update() async {
     setState(() => _locked = true);
-    Result<List<Team>> result = await api.team_list(widget.session);
+    Result<List<Team>> result = await api.team_all(widget.session);
     if (result is! Success) return;
     setState(() {
       _teams = result.unwrap();

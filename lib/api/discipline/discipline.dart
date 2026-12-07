@@ -8,9 +8,24 @@ import 'package:cptclient/json/session.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 
+Future<Result<List<Discipline>>> discipline_all(UserSession session) async {
+  final response = await client.get(
+    uri('/discipline/all'),
+    headers: {
+      'Token': session.token,
+    },
+  );
+
+  if (handleFailedResponse(response)) return Failure();
+
+  Iterable it = json.decode(utf8.decode(response.bodyBytes));
+  var list = List<Discipline>.from(it.map((model) => Discipline.fromJson(model)));
+  return Success(list);
+}
+
 Future<Result<List<Discipline>>> discipline_list(UserSession session) async {
   final response = await client.get(
-    uri('/admin/discipline_list'),
+    uri('/discipline/list'),
     headers: {
       'Token': session.token,
     },
@@ -25,7 +40,7 @@ Future<Result<List<Discipline>>> discipline_list(UserSession session) async {
 
 Future<Result> discipline_create(UserSession session, Discipline discipline) async {
   final response = await client.post(
-    uri('/admin/discipline_create'),
+    uri('/discipline/create'),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Token': session.token,
@@ -39,7 +54,7 @@ Future<Result> discipline_create(UserSession session, Discipline discipline) asy
 
 Future<Result> discipline_edit(UserSession session, Discipline discipline) async {
   final response = await client.post(
-    uri('/admin/discipline_edit', {
+    uri('/discipline/edit', {
       'discipline_id': discipline.id.toString(),
     }),
     headers: {
@@ -55,7 +70,7 @@ Future<Result> discipline_edit(UserSession session, Discipline discipline) async
 
 Future<Result> discipline_delete(UserSession session, Discipline discipline) async {
   final response = await client.head(
-    uri('/admin/discipline_delete', {
+    uri('/discipline/delete', {
       'discipline_id': discipline.id.toString(),
     }),
     headers: {

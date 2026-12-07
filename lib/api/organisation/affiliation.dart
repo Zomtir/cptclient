@@ -12,7 +12,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<Affiliation>>> affiliation_list(UserSession session, User? user, Organisation? organisation) async {
   final response = await client.get(
-    uri('/admin/affiliation_list', {
+    uri('/affiliation/list', {
       'user_id': user?.id.toString(),
       'organisation_id': organisation?.id.toString(),
     }),
@@ -30,7 +30,7 @@ Future<Result<List<Affiliation>>> affiliation_list(UserSession session, User? us
 
 Future<Result<Affiliation>> affiliation_info(UserSession session, int user_id, int organisation_id) async {
   final response = await client.get(
-    uri('/admin/affiliation_info', {
+    uri('/affiliation/info', {
       'user_id': user_id.toString(),
       'organisation_id': organisation_id.toString(),
     }),
@@ -47,7 +47,7 @@ Future<Result<Affiliation>> affiliation_info(UserSession session, int user_id, i
 
 Future<Result> affiliation_create(UserSession session, User user, Organisation organisation) async {
   final response = await client.head(
-    uri('/admin/affiliation_create', {
+    uri('/affiliation/create', {
       'user_id': user.id.toString(),
       'organisation_id': organisation.id.toString(),
     }),
@@ -62,7 +62,7 @@ Future<Result> affiliation_create(UserSession session, User user, Organisation o
 
 Future<Result> affiliation_edit(UserSession session, Affiliation affiliation) async {
   final response = await client.post(
-    uri('/admin/affiliation_edit', {
+    uri('/affiliation/edit', {
       'user_id': affiliation.user?.id.toString(),
       'organisation_id': affiliation.organisation?.id.toString(),
     }),
@@ -79,7 +79,7 @@ Future<Result> affiliation_edit(UserSession session, Affiliation affiliation) as
 
 Future<Result> affiliation_delete(UserSession session, Affiliation affiliation) async {
   final response = await client.head(
-    uri('/admin/affiliation_delete', {
+    uri('/affiliation/delete', {
       'user_id': affiliation.user?.id.toString(),
       'organisation_id': affiliation.organisation?.id.toString(),
     }),

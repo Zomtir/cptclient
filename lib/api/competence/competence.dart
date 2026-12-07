@@ -12,7 +12,7 @@ import 'package:cptclient/utils/result.dart';
 
 Future<Result<List<Competence>>> competence_list(UserSession session, User? user, Skill? skill) async {
   final response = await client.get(
-    uri('/admin/competence_list', {
+    uri('/competence/list', {
       if (user != null) 'user_id': user.id.toString(),
       if (skill != null) 'skill_id': skill.id.toString(),
       if (skill != null) 'min': '0',
@@ -63,7 +63,7 @@ Future<Result> competence_create(UserSession session, Competence ranking) async 
 
 Future<Result> competence_edit(UserSession session, int competenceID, Competence competence) async {
   final response = await client.post(
-    uri('/admin/competence_edit', {
+    uri('/competence/edit', {
       'competence_id': competenceID.toString(),
     }),
     headers: {
@@ -79,7 +79,7 @@ Future<Result> competence_edit(UserSession session, int competenceID, Competence
 
 Future<Result> competence_delete(UserSession session, int competenceID) async {
   final response = await client.head(
-    uri('/admin/competence_delete', {
+    uri('/competence/delete', {
       'competence_id': competenceID.toString(),
     }),
     headers: {
