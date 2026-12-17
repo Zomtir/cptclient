@@ -2,9 +2,11 @@ import 'package:cptclient/api/location/location.dart' as api;
 import 'package:cptclient/json/location.dart';
 import 'package:cptclient/json/session.dart';
 import 'package:cptclient/l10n/app_localizations.dart';
+import 'package:cptclient/material/dialogs/TextEditDialog.dart';
 import 'package:cptclient/material/widgets/AppBody.dart';
-import 'package:cptclient/material/widgets/AppButton.dart';
 import 'package:cptclient/material/widgets/AppInfoRow.dart';
+import 'package:cptclient/material/widgets/AppTile.dart';
+import 'package:cptclient/utils/clipboard.dart';
 import 'package:cptclient/utils/message.dart';
 import 'package:cptclient/utils/result.dart';
 import 'package:flutter/material.dart';
@@ -20,14 +22,10 @@ class LocationDetailPage extends StatefulWidget {
 }
 
 class LocationDetailPageState extends State<LocationDetailPage> {
-  final TextEditingController _ctrlKey = TextEditingController();
-  final TextEditingController _ctrlName = TextEditingController();
-  final TextEditingController _ctrlDescription = TextEditingController();
 
   LocationDetailPageState();
 
-  void _handleSubmit() async {
-
+  void submit() async {
     if (widget.location.key.isEmpty) {
       messageText("${AppLocalizations.of(context)!.locationKey} ${AppLocalizations.of(context)!.statusIsInvalid}");
       return;
@@ -44,7 +42,7 @@ class LocationDetailPageState extends State<LocationDetailPage> {
     Navigator.pop(context);
   }
 
-  void _handleDelete() async {
+  void delete() async {
     var result = await api.location_delete(widget.session, widget.location);
     if (result is! Success) return;
     Navigator.pop(context);
@@ -58,7 +56,7 @@ class LocationDetailPageState extends State<LocationDetailPage> {
         actions: [
             IconButton(
               icon: const Icon(Icons.delete),
-              onPressed: _handleDelete,
+              onPressed: delete,
             ),
         ],
       ),
@@ -66,19 +64,90 @@ class LocationDetailPageState extends State<LocationDetailPage> {
         builder: (context) => [
           AppInfoRow(
             info: AppLocalizations.of(context)!.locationKey,
-            child: TextField(maxLines: 1, controller: _ctrlKey),
+            child: AppTile(
+              child: Text(widget.location.key),
+              trailing: [
+                IconButton(
+                  onPressed: () => clipText(widget.location.key),
+                  icon: Icon(Icons.copy),
+                ),
+                IconButton(
+                  icon: Icon(Icons.edit),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => TextEditDialog(
+                        initialValue: widget.location.key,
+                        minLength: 1,
+                        maxLength: 10,
+                        onConfirm: (key) {
+                          widget.location.key = key;
+                          submit();
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
           AppInfoRow(
             info: AppLocalizations.of(context)!.locationName,
-            child: TextField(maxLines: 1, controller: _ctrlName),
+            child: AppTile(
+              child: Text(widget.location.name),
+              trailing: [
+                IconButton(
+                  onPressed: () => clipText(widget.location.name),
+                  icon: Icon(Icons.copy),
+                ),
+                IconButton(
+                  icon: Icon(Icons.edit),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => TextEditDialog(
+                        initialValue: widget.location.name,
+                        minLength: 1,
+                        maxLength: 100,
+                        onConfirm: (key) {
+                          widget.location.name = key;
+                          submit();
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
           AppInfoRow(
             info: AppLocalizations.of(context)!.locationDescription,
-            child: TextField(maxLines: 1, controller: _ctrlDescription),
-          ),
-          AppButton(
-            text: AppLocalizations.of(context)!.actionSave,
-            onPressed: _handleSubmit,
+            child: AppTile(
+              child: Text(widget.location.description),
+              trailing: [
+                IconButton(
+                  onPressed: () => clipText(widget.location.description),
+                  icon: Icon(Icons.copy),
+                ),
+                IconButton(
+                  icon: Icon(Icons.edit),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => TextEditDialog(
+                        initialValue: widget.location.description,
+                        minLength: 1,
+                        maxLength: 100,
+                        onConfirm: (key) {
+                          widget.location.description = key;
+                          submit();
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),

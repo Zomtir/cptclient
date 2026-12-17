@@ -30,7 +30,7 @@ Future<Result<List<User>>> user_all(UserSession session) async {
 
 Future<Result<List<User>>> user_list(UserSession session) async {
   final response = await client.get(
-    uri('/regular/user_list'),
+    uri('/user/list'),
     headers: {
       'Token': session.token,
       'Accept': 'application/json; charset=utf-8',
@@ -61,8 +61,7 @@ Future<Result<User>> user_info(UserSession session, int userID) async {
 
 Future<Result<User>> user_detailed(UserSession session, int userID) async {
   final response = await client.get(
-    uri('/user/detailed', {
-      'user_id': userID.toString(),
+    uri('/user/$userID/detailed', {
     }),
     headers: {
       'Token': session.token,
@@ -108,8 +107,6 @@ Future<Result<Credential>> user_password_info(UserSession session, int userID) a
   return Success(object);
 }
 
-
-
 Future<Result> user_create(UserSession session, User user) async {
   final response = await client.post(
     uri('/user/create'),
@@ -126,8 +123,7 @@ Future<Result> user_create(UserSession session, User user) async {
 
 Future<Result> user_edit(UserSession session, User user) async {
   final response = await client.post(
-    uri('/user/edit', {
-      'user_id': user.id.toString(),
+    uri('/user/${user.id}/edit', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -141,9 +137,8 @@ Future<Result> user_edit(UserSession session, User user) async {
 }
 
 Future<Result> user_delete(UserSession session, User user) async {
-  final response = await client.head(
-    uri('/user/delete', {
-      'user_id': user.id.toString(),
+  final response = await client.delete(
+    uri('/user/${user.id}/delete', {
     }),
     headers: {
       'Token': session.token,
@@ -158,8 +153,7 @@ Future<Result> user_password_create(UserSession session, User user, String passw
   Credential credential = Credential(login: user.key.toString(), password: crypto.hashPassword(password, salt), salt: salt);
 
   final response = await client.post(
-    uri('/user/password_create', {
-      'user_id': user.id.toString(),
+    uri('/user/${user.id}/password/create', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -176,8 +170,7 @@ Future<Result> user_password_edit(UserSession session, User user, String passwor
   Credential credential = Credential(login: user.key.toString(), password: crypto.hashPassword(password, salt), salt: salt);
 
   final response = await client.post(
-    uri('/user/password/edit', {
-      'user_id': user.id.toString(),
+    uri('/user/${user.id}/password/edit', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -192,8 +185,7 @@ Future<Result> user_password_edit(UserSession session, User user, String passwor
 
 Future<Result> user_password_delete(UserSession session, User user) async {
   final response = await client.head(
-    uri('/user/password_delete', {
-      'user_id': user.id.toString(),
+    uri('/user/${user.id}/password/delete', {
     }),
     headers: {
       'Token': session.token,
@@ -206,7 +198,7 @@ Future<Result> user_password_delete(UserSession session, User user) async {
 
 Future<Result<Uint8List>> user_image(UserSession session, int userID) async {
   final response = await client.get(
-    uri('/regular/user_image', {
+    uri('/user/$userID/image', {
       'user_id': userID.toString(),
     }),
     headers: {

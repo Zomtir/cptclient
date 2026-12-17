@@ -17,8 +17,8 @@ import 'package:cptclient/utils/result.dart';
 Future<Result<List<Stock>>> stock_list(UserSession session, Club? club, Item? item) async {
   final response = await client.get(
     uri('/stock/list', {
-      'club_id': club?.id.toString(),
-      'item_id': item?.id.toString(),
+      if (club != null) 'club_id': club.id.toString(),
+      if (item != null)  'item_id': item.id.toString(),
     }),
     headers: {
       'Token': session.token,

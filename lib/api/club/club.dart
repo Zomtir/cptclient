@@ -61,8 +61,7 @@ Future<Result<List<Club>>> club_public(UserSession session) async {
 
 Future<Result<Club>> club_info(UserSession session, int clubID) async {
   final response = await client.get(
-    uri('/club/info', {
-      'club_id': clubID.toString(),
+    uri('/club/$clubID/info', {
     }),
     headers: {
       'Token': session.token,
@@ -91,8 +90,7 @@ Future<Result> club_create(UserSession session, Club club) async {
 
 Future<Result> club_edit(UserSession session, Club club) async {
   final response = await client.post(
-    uri('/club/edit', {
-      'club_id': club.id.toString(),
+    uri('/club/${club.id}/edit', {
     }),
     headers: {
       'Content-Type': 'application/json; charset=utf-8',

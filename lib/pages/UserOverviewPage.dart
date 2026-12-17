@@ -28,7 +28,7 @@ class UserOverviewPageState extends State<UserOverviewPage> {
   }
 
   Future<void> _update() async {
-    Result<List<User>> result_users = await api.user_list(widget.session);
+    Result<List<User>> result_users = await api.user_all(widget.session);
     if (result_users is! Success) return;
     setState(() {
       _users = result_users.unwrap();
