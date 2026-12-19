@@ -65,6 +65,11 @@ class CptState extends State<CptApp> {
         Locale('de'), // German
       ],
       theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFF5CCA3),
+          brightness: Brightness.light,
+        ),
         appBarTheme: AppBarTheme(
           backgroundColor: Color.fromARGB(255, 208, 190, 135),
         ),

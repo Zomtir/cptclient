@@ -14,9 +14,9 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FilledButton.icon(
+    return FilledButton.tonalIcon(
       onPressed: onPressed,
-      icon: leading,
+      icon: leading ?? const SizedBox.shrink(),
       label: Text(text),
     );
   }
