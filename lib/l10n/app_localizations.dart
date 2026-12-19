@@ -272,6 +272,12 @@ abstract class AppLocalizations {
   /// **'Personal Attendence'**
   String get labelPersonalAttendence;
 
+  /// No description provided for @labelLocalization.
+  ///
+  /// In en, this message translates to:
+  /// **'Localization'**
+  String get labelLocalization;
+
   /// No description provided for @labelLanguage.
   ///
   /// In en, this message translates to:
@@ -487,6 +493,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer Protocol'**
   String get labelTransferProtocol;
+
+  /// No description provided for @labelTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get labelTest;
+
+  /// No description provided for @labelOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get labelOffline;
+
+  /// No description provided for @labelOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get labelOnline;
 
   /// No description provided for @actionSelect.
   ///

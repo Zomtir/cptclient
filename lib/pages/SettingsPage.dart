@@ -18,6 +18,9 @@ class SettingsPageState extends State<SettingsPage> {
 
   Language? _ctrlLanguage;
   String? _ctrlDateFormat;
+  final TextEditingController _ctrlClientScheme = TextEditingController();
+  final TextEditingController _ctrlClientHost = TextEditingController();
+  final TextEditingController _ctrlClientPort = TextEditingController();
 
   @override
   void initState() {
@@ -31,7 +34,24 @@ class SettingsPageState extends State<SettingsPage> {
     setState(() {
       _ctrlLanguage = Language(Locale(_prefs.getString('Language')!));
       _ctrlDateFormat = _prefs.getString('DateFormat')!;
+
+      _ctrlClientScheme.text = _prefs.getString('ClientScheme')!;
+      _ctrlClientHost.text = _prefs.getString('ClientHost')!;
+      _ctrlClientPort.text = _prefs.getInt('ClientPort')!.toString();
     });
+  }
+
+  void _updateClientScheme(String text) {
+    _prefs.setString('ClientScheme', text);
+  }
+
+  void _updateClientHost(String text) {
+    _prefs.setString('ClientHost', text);
+  }
+
+  void _updateClientPort(String text) {
+    var port = int.tryParse(text) ?? 443;
+    _prefs.setInt('ClientPort', port);
   }
 
   @override
@@ -42,6 +62,9 @@ class SettingsPageState extends State<SettingsPage> {
       ),
       body: AppBody(
         builder: (context) => [
+          ListTile(
+            title: Text(AppLocalizations.of(context)!.labelLocalization),
+          ),
           AppInfoRow(
             info: AppLocalizations.of(context)!.labelLanguage,
             child: DropdownButton<Language>(
@@ -94,6 +117,33 @@ class SettingsPageState extends State<SettingsPage> {
                   child: Text(df),
                 );
               }).toList(),
+            ),
+          ),
+          ListTile(
+            title: Text(AppLocalizations.of(context)!.labelClient),
+          ),
+          AppInfoRow(
+            info: AppLocalizations.of(context)!.labelClientScheme,
+            child: TextField(
+              maxLines: 1,
+              controller: _ctrlClientScheme,
+              onChanged: _updateClientScheme,
+            ),
+          ),
+          AppInfoRow(
+            info: AppLocalizations.of(context)!.labelClientHost,
+            child: TextField(
+              maxLines: 1,
+              controller: _ctrlClientHost,
+              onChanged: _updateClientHost,
+            ),
+          ),
+          AppInfoRow(
+            info: AppLocalizations.of(context)!.labelClientPort,
+            child: TextField(
+              maxLines: 1,
+              controller: _ctrlClientPort,
+              onChanged: _updateClientPort,
             ),
           ),
         ],

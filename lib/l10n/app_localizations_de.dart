@@ -96,6 +96,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get labelPersonalAttendence => 'Persönliche Anwesenheit';
 
   @override
+  String get labelLocalization => 'Region';
+
+  @override
   String get labelLanguage => 'Sprache';
 
   @override
@@ -202,6 +205,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get labelTransferProtocol => 'Übergabeprotokoll';
+
+  @override
+  String get labelTest => 'Test';
+
+  @override
+  String get labelOffline => 'Offline';
+
+  @override
+  String get labelOnline => 'Online';
 
   @override
   String get actionSelect => 'Auswählen';

@@ -26,11 +26,7 @@ class ConnectionPageState extends State<ConnectionPage> {
   final TextEditingController _ctrlServerHost = TextEditingController();
   final TextEditingController _ctrlServerPort = TextEditingController();
 
-  final TextEditingController _ctrlClientScheme = TextEditingController();
-  final TextEditingController _ctrlClientHost = TextEditingController();
-  final TextEditingController _ctrlClientPort = TextEditingController();
-
-  bool _serverOnline = false;
+  bool? _serverOnline = false;
 
   @override
   void initState() {
@@ -44,53 +40,35 @@ class ConnectionPageState extends State<ConnectionPage> {
     _ctrlServerHost.text = _prefs.getString('ServerHost')!;
     _ctrlServerPort.text = _prefs.getInt('ServerPort')!.toString();
 
-    _updateServerScheme(_ctrlServerScheme.text);
-    _updateServerHost(_ctrlServerHost.text);
-    _updateServerPort(_ctrlServerPort.text);
-
-    _ctrlClientScheme.text = _prefs.getString('ClientScheme')!;
-    _ctrlClientHost.text = _prefs.getString('ClientHost')!;
-    _ctrlClientPort.text = _prefs.getInt('ClientPort')!.toString();
-
-    _updateClientScheme(_ctrlClientScheme.text);
-    _updateClientHost(_ctrlClientHost.text);
-    _updateClientPort(_ctrlClientPort.text);
-
     _testConnection();
   }
 
   void _updateServerScheme(String text) {
     _prefs.setString('ServerScheme', text);
-    navi.applyServer();
+    setState(() => _serverOnline = null);
   }
 
   void _updateServerHost(String text) {
     _prefs.setString('ServerHost', text);
-    navi.applyServer();
+    setState(() => _serverOnline = null);
   }
 
   void _updateServerPort(String text) {
     var port = int.tryParse(text) ?? 443;
     _prefs.setInt('ServerPort', port);
+    setState(() => _serverOnline = null);
+  }
+
+  Future<void> _testConnection() async {
     navi.applyServer();
-  }
-
-  void _updateClientScheme(String text) {
-    _prefs.setString('ClientScheme', text);
-  }
-
-  void _updateClientHost(String text) {
-    _prefs.setString('ClientHost', text);
-  }
-
-  void _updateClientPort(String text) {
-    var port = int.tryParse(text) ?? 443;
-    _prefs.setInt('ClientPort', port);
-  }
-
-  void _testConnection() async {
     var result = await api.loadStatus();
     setState(() => _serverOnline = (result is Success));
+  }
+
+  void _useConnection() async {
+    await _testConnection();
+    if (_serverOnline != true) return;
+    router.gotoRoute(context, '/login');
   }
 
   @override
@@ -103,6 +81,35 @@ class ConnectionPageState extends State<ConnectionPage> {
         builder: (context) => [
           ListTile(
             title: Text(AppLocalizations.of(context)!.labelServer),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextButton(
+                  onPressed: _testConnection,
+                  child: Text(AppLocalizations.of(context)!.labelTest),
+                ),
+                Icon(
+                  Icons.circle,
+                  size: 10,
+                  color: switch (_serverOnline) {
+                    null => Colors.grey,
+                    true => Colors.green,
+                    false => Colors.red,
+                  },
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 65,
+                  child: Text(
+                    switch (_serverOnline) {
+                      null => AppLocalizations.of(context)!.labelUnknown,
+                      true => AppLocalizations.of(context)!.labelOnline,
+                      false => AppLocalizations.of(context)!.labelOffline,
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
           AppInfoRow(
             info: AppLocalizations.of(context)!.labelServerScheme,
@@ -129,44 +136,9 @@ class ConnectionPageState extends State<ConnectionPage> {
             ),
           ),
           AppButton(
-            text: AppLocalizations.of(context)!.actionTest,
-            onPressed: _testConnection,
-            leading: Icon(Icons.online_prediction, color: _serverOnline ? Colors.green : Colors.red),
-          ),
-          AppButton(
             text: AppLocalizations.of(context)!.actionConnect,
-            onPressed: () {
-              navi.applyServer();
-              router.gotoRoute(context, '/login');
-            },
+            onPressed: _useConnection,
             leading: Icon(Icons.link),
-          ),
-          ListTile(
-            title: Text(AppLocalizations.of(context)!.labelClient),
-          ),
-          AppInfoRow(
-            info: AppLocalizations.of(context)!.labelClientScheme,
-            child: TextField(
-              maxLines: 1,
-              controller: _ctrlClientScheme,
-              onChanged: _updateClientScheme,
-            ),
-          ),
-          AppInfoRow(
-            info: AppLocalizations.of(context)!.labelClientHost,
-            child: TextField(
-              maxLines: 1,
-              controller: _ctrlClientHost,
-              onChanged: _updateClientHost,
-            ),
-          ),
-          AppInfoRow(
-            info: AppLocalizations.of(context)!.labelClientPort,
-            child: TextField(
-              maxLines: 1,
-              controller: _ctrlClientPort,
-              onChanged: _updateClientPort,
-            ),
           ),
           MenuSection(
             title: AppLocalizations.of(context)!.labelMiscellaneous,

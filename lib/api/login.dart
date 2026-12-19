@@ -14,7 +14,7 @@ Future<Result> loadStatus() async {
 
   try {
     response = await client.head(uri('status')).timeout(const Duration(seconds: 3));
-  } on Exception {
+  } catch (e) {
     return Failure();
   }
 
