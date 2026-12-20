@@ -141,6 +141,15 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
       signatureBytes = signatureData?.buffer.asUint8List();
     }
 
+    if (unit_duration == null ||
+        compensation_rate == null ||
+        compensation_units == null ||
+        compensation_sum == null ||
+        disbursement_sum == null ||
+        donation_sum == null) {
+      return;
+    }
+
     billing_instructor_pdf(
       context,
       widget.club,
@@ -230,7 +239,9 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
                 TableRow(
                   children: [
                     Text(AppLocalizations.of(context)!.instructorUnitDuration),
-                    Text("${nf.format(unit_duration)} h"),
+                    Text(
+                      unit_duration == null ? AppLocalizations.of(context)!.undefined : "${nf.format(unit_duration)} h",
+                    ),
                   ],
                 ),
                 TableRow(
@@ -240,7 +251,11 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
                         context,
                       )!.instructorCompensationPerUnit,
                     ),
-                    Text("${nf.format(compensation_rate)} €"),
+                    Text(
+                      compensation_rate == null
+                          ? AppLocalizations.of(context)!.undefined
+                          : "${nf.format(compensation_rate)} €",
+                    ),
                   ],
                 ),
                 TableRow(
@@ -252,7 +267,11 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
                 TableRow(
                   children: [
                     Text(AppLocalizations.of(context)!.instructorUnitTotal),
-                    Text(nf.format(compensation_units)),
+                    Text(
+                      compensation_units == null
+                          ? AppLocalizations.of(context)!.undefined
+                          : nf.format(compensation_units),
+                    ),
                   ],
                 ),
                 TableRow(
@@ -260,7 +279,11 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
                     Text(
                       AppLocalizations.of(context)!.instructorCompensationTotal,
                     ),
-                    Text("${nf.format(compensation_sum)} €"),
+                    Text(
+                      compensation_sum == null
+                          ? AppLocalizations.of(context)!.undefined
+                          : "${nf.format(compensation_sum)} €",
+                    ),
                   ],
                 ),
                 TableRow(
@@ -270,7 +293,9 @@ class PresenceBillingPageState extends State<PresenceBillingPage> {
                         context,
                       )!.instructorCompensationDontation,
                     ),
-                    Text("${nf.format(donation_sum)} €"),
+                    Text(
+                      donation_sum == null ? AppLocalizations.of(context)!.undefined : "${nf.format(donation_sum)} €",
+                    ),
                   ],
                 ),
                 TableRow(
