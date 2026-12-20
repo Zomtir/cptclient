@@ -28,20 +28,14 @@ class ItemcatDetailPageState extends State<ItemcatDetailPage> {
   @override
   void initState() {
     super.initState();
-    _applyInfo();
+    update();
   }
 
-  void _applyInfo() {
+  void update() {
     _ctrlName.text = widget.category.name;
   }
 
-  void _gatherInfo() {
-    widget.category.name = _ctrlName.text;
-  }
-
   void submit() async {
-    _gatherInfo();
-
     if (widget.category.name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
